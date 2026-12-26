@@ -1,0 +1,2740 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barnet Governance, Audit &amp; Savings Delivery Portal</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f6;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --brand-primary: #1d4ed8;
+      --brand-dark: #1e3a8a;
+      --brand-light: #eff6ff;
+      --border-color: #cbd5e1;
+      --focus-ring: #f59e0b;
+
+      --status-green-bg: #dcfce7;
+      --status-green-text: #14532d;
+      --status-green-border: #166534;
+
+      --status-amber-bg: #fef3c7;
+      --status-amber-text: #78350f;
+      --status-amber-border: #92400e;
+
+      --status-red-bg: #fee2e2;
+      --status-red-text: #7f1d1d;
+      --status-red-border: #991b1b;
+
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.a11y-enhanced {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #000000;
+      --text-secondary: #0f172a;
+      --text-muted: #1e293b;
+      --border-color: #0f172a;
+      font-size: 112.5%;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; outline: 4px solid var(--focus-ring); }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Header & Primary Navigation */
+    .civic-header {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand-primary));
+      color: #ffffff;
+      padding: 1.15rem 1.5rem 0;
+      border-bottom: 4px solid #93c5fd;
+    }
+
+    .header-top {
+      max-width: 1280px;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .civic-header h1 { margin: 0; font-size: 1.3rem; line-height: 1.25; }
+    .civic-subtitle { margin: 0.15rem 0 0; font-size: 0.88rem; color: #dbeafe; }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+    .btn-header:hover { background: rgba(255, 255, 255, 0.25); }
+    .btn-primary { background: var(--brand-primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); }
+
+    /* Multi-Page Navigation Tabs */
+    .main-nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      padding: 0.7rem 1.15rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .nav-tab:hover { background: rgba(255, 255, 255, 0.22); }
+    .nav-tab[aria-current="page"] {
+      background: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    .page-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .page-banner h2 { margin: 0; font-size: 1.45rem; }
+    .page-banner p { margin: 0.25rem 0 0; color: var(--text-secondary); font-size: 0.95rem; }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin: 0 0 0.35rem; }
+    .kpi-value { font-size: 1.85rem; font-weight: 800; margin: 0 0 0.45rem; }
+    .kpi-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--text-secondary); }
+
+    /* RAG Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--status-green-bg); color: var(--status-green-text); border-color: var(--status-green-border); }
+    .badge-amber { background: var(--status-amber-bg); color: var(--status-amber-text); border-color: var(--status-amber-border); }
+    .badge-red   { background: var(--status-red-bg); color: var(--status-red-text); border-color: var(--status-red-border); }
+    .badge-blue  { background: var(--brand-light); color: var(--brand-dark); border-color: var(--brand-primary); }
+
+    /* Panels & Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .panel-header h3 { margin: 0; font-size: 1.12rem; }
+
+    /* Progress Bars */
+    .progress-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .progress-track { width: 100%; height: 14px; background: var(--bg-subtle); border-radius: 999px; border: 1px solid var(--border-color); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; }
+    .fill-green { background: #15803d; }
+    .fill-amber { background: #b45309; }
+    .fill-red   { background: #b91c1c; }
+
+    /* Filter Bar & Tables */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: flex-end;
+      background: var(--bg-subtle);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1rem;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 0.3rem; min-width: 185px; flex: 1; }
+    .field-group label { font-size: 0.85rem; font-weight: 700; }
+    .field-group input, .field-group select, .field-group textarea {
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    caption { text-align: left; font-weight: 700; padding: 0.85rem 1rem; background: var(--bg-subtle); border-bottom: 1px solid var(--border-color); }
+    th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; }
+    tbody tr:hover { background: var(--brand-light); }
+
+    /* Prevention Signal Cards */
+    .signal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--brand-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .signal-card h3 { margin: 0; font-size: 1.08rem; }
+    .signal-stat { font-size: 1.65rem; font-weight: 800; color: var(--brand-dark); }
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .metric-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1rem 1.15rem; box-shadow: var(--shadow-sm); }
+    .metric-card strong { display: block; font-size: 1.5rem; }
+    .metric-card span { color: var(--text-secondary); font-size: 0.88rem; }
+    .section-note { color: var(--text-muted); font-size: 0.9rem; margin: 0.7rem 0 1rem; }
+    .role-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+    .integration-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .integration-card { padding: 1.1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-surface); }
+    .integration-card h3 { margin: 0 0 0.45rem; font-size: 1rem; }
+    .integration-card p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }
+    .inline-actions, .lineage-list { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .lineage-list { margin-top: 0.8rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); }
+    .lineage-list .badge { white-space: normal; }
+    .range-control { accent-color: var(--brand-primary); width: 100%; padding: 0 !important; border: 0 !important; background: transparent !important; }
+    .range-value { font-weight: 800; color: var(--brand-dark); }
+    .digest-decision { border-left: 5px solid var(--brand-primary); background: var(--brand-light); padding: 1rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .risk-index { font-size: 1.15rem; font-weight: 800; }
+    .data-note { border-left: 5px solid var(--status-amber-border); background: var(--status-amber-bg); padding: 0.9rem 1rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .citizen-nav { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .citizen-nav a { color: #ffffff; text-decoration: none; font-weight: 700; padding: 0.7rem 1rem; border-radius: 8px 8px 0 0; }
+    .citizen-nav a:hover { background: rgba(255, 255, 255, 0.2); text-decoration: underline; }
+    .citizen-hero { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: clamp(1.4rem, 4vw, 2.5rem); margin-bottom: 1.4rem; box-shadow: var(--shadow-sm); }
+    .citizen-hero h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 0.75rem; max-width: 18ch; }
+    .citizen-hero p { max-width: 68ch; font-size: 1.05rem; color: var(--text-secondary); }
+    .citizen-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+    .public-callout { border-left: 5px solid var(--brand-primary); background: var(--brand-light); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1rem 1.1rem; margin: 1rem 0; }
+    .citizen-service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .citizen-service-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.2rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: flex-start; }
+    .citizen-service-card h3 { margin: 0.65rem 0 0.35rem; font-size: 1.08rem; }
+    .citizen-service-card p { color: var(--text-secondary); margin: 0 0 1rem; }
+    .citizen-service-card .btn { margin-top: auto; }
+    .resident-section { margin: 0 0 1.7rem; scroll-margin-top: 1rem; }
+    .resident-section > h2 { font-size: 1.4rem; margin: 0 0 0.7rem; }
+    .resident-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .resident-stat { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; }
+    .resident-stat strong { display: block; font-size: 1.55rem; }
+    .resident-stat span { color: var(--text-secondary); font-size: 0.9rem; }
+    .resident-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .resident-step { border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-surface); padding: 1rem; }
+    .resident-step strong { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--brand-light); color: var(--brand-dark); margin-bottom: 0.55rem; }
+    .resident-step h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    .resident-step p { margin: 0; color: var(--text-secondary); }
+    .report-confirmation { border: 2px solid var(--status-green-border); background: var(--status-green-bg); color: var(--status-green-text); border-radius: var(--radius-md); padding: 1rem; margin: 1rem 0; }
+    .resident-footer { border-top: 1px solid var(--border-color); margin-top: 2rem; padding-top: 1rem; color: var(--text-secondary); font-size: 0.9rem; }
+    .auth-layout { display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(320px, 1.1fr); gap: 1.25rem; align-items: start; }
+    .auth-intro { background: linear-gradient(145deg, #eff6ff, #ffffff); }
+    .auth-role-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin: 1rem 0; }
+    .auth-role-button { min-height: 64px; padding: 0.8rem; background: var(--bg-surface); border: 2px solid var(--border-color); border-radius: var(--radius-md); color: var(--text-primary); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+    .auth-role-button[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-light); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12); }
+    .auth-switch { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--border-color); margin-bottom: 1rem; }
+    .auth-switch button { flex: 1; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--text-secondary); padding: 0.75rem; font: inherit; font-weight: 700; cursor: pointer; }
+    .auth-switch button[aria-pressed="true"] { border-bottom-color: var(--brand-primary); color: var(--brand-dark); }
+    .auth-note { background: var(--status-amber-bg); color: var(--status-amber-text); border: 1px solid var(--status-amber-border); border-radius: var(--radius-md); padding: 0.9rem; margin: 1rem 0; font-size: 0.92rem; }
+    .auth-status { min-height: 1.5rem; color: var(--text-secondary); font-weight: 600; }
+    .auth-panel .field-group { margin-bottom: 0.85rem; }
+    .auth-panel .field-group[hidden] { display: none !important; }
+    body.citizen-mode #main-nav,
+    body.citizen-mode #main-content,
+    body.citizen-mode #export-csv { display: none !important; }
+    body.citizen-mode #citizen-nav { display: flex; }
+    body.citizen-mode #citizen-portal { display: block; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 620px) {
+      .container { padding: 1rem; }
+      .civic-header { padding: 1rem 1rem 0; }
+      .nav-tab { flex: 1 1 100%; justify-content: flex-start; }
+      .progress-meta { flex-direction: column; }
+      .detail-list { grid-template-columns: 1fr; gap: 0.25rem; }
+      .detail-list dd { margin-bottom: 0.55rem; }
+      .citizen-nav a { flex: 1 1 100%; }
+      .citizen-hero h2 { max-width: none; }
+      .auth-layout { grid-template-columns: 1fr; }
+      .auth-role-buttons { grid-template-columns: 1fr; }
+    }
+
+    /* Native Dialog */
+    dialog {
+border: 2px solid var(--text-primary);
+border-radius: var(--radius-lg);
+padding: 0;
+max-width: 560px;
+width: calc(100% - 2rem);
+background: var(--bg-surface);
+color: var(--text-primary);
+box-shadow: var(--shadow-md);
+}
+dialog::backdrop { background: rgba(15, 23, 42, 0.65); }
+.modal-header { padding: 1.1rem 1.35rem; background: var(--bg-subtle); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+.modal-header h3 { margin: 0; font-size: 1.15rem; }
+.modal-body { padding: 1.35rem; }
+.modal-footer { padding: 1rem 1.35rem; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 0.65rem; }
+.detail-list { display: grid; grid-template-columns: 140px 1fr; gap: 0.65rem 1rem; margin: 0 0 1.15rem; }
+.detail-list dt { font-weight: 700; color: var(--text-muted); }
+.detail-list dd { margin: 0; }
+.sr-only {
+position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+footer {
+max-width: 1280px;
+margin: 0 auto;
+padding: 1rem 1.5rem 2.5rem;
+color: var(--text-muted);
+font-size: 0.85rem;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 0.75rem;
+}
+@media print {
+body * { visibility: hidden !important; }
+#scrutiny-digest-dialog[open], #scrutiny-digest-dialog[open] * { visibility: visible !important; }
+#scrutiny-digest-dialog[open] {
+  position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none;
+  max-height: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+}
+#scrutiny-digest-dialog .modal-header button,
+#scrutiny-digest-dialog .modal-footer { display: none !important; }
+@page { margin: 14mm; }
+}
+
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main page content</a>
+
+  <header class="civic-header">
+    <div class="header-top">
+      <div class="brand-block">
+        <div class="brand-crest" aria-hidden="true">LB</div>
+        <div>
+          <h1 id="portal-title">Barnet Council Portal</h1>
+          <p class="civic-subtitle" id="portal-subtitle">Resident access • Council staff access • WCAG 2.2 AA</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-header" id="toggle-a11y" aria-pressed="false">
+          <span aria-hidden="true">◐</span> High Contrast &amp; Large Text
+        </button>
+        <button type="button" class="btn btn-header" id="portal-mode-toggle" aria-pressed="false" hidden>
+          View Resident Portal
+        </button>
+        <button type="button" class="btn btn-header" id="session-signout" hidden>
+          Sign out
+        </button>
+        <button type="button" class="btn btn-header" id="export-csv" hidden>
+          <span aria-hidden="true">⇩</span> Export Audit CSV
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Officer Dashboard Sections" hidden>
+      <button type="button" class="nav-tab" data-page="overview" aria-current="page">
+        1. Executive Overview
+      </button>
+      <button type="button" class="nav-tab" data-page="savings" aria-current="false">
+        2. Savings &amp; Budget Delivery
+      </button>
+      <button type="button" class="nav-tab" data-page="audit" aria-current="false">
+        3. Audit &amp; Risk Register
+      </button>
+      <button type="button" class="nav-tab" data-page="highways" aria-current="false">
+        4. Highways &amp; Engineering
+      </button>
+      <button type="button" class="nav-tab" data-page="prevention" aria-current="false">
+        5. Connected Prevention
+      </button>
+      <button type="button" class="nav-tab" data-page="subsidiaries" aria-current="false">
+        6. Subsidiary &amp; LATCo Governance
+      </button>
+      <button type="button" class="nav-tab" data-page="contracts" aria-current="false">
+        7. Contracts &amp; Insourcing
+      </button>
+      <button type="button" class="nav-tab" data-page="architecture" aria-current="false">
+        8. System Integration &amp; Architecture
+      </button>
+      <button type="button" class="nav-tab" data-page="accessibility" aria-current="false">
+        9. Accessibility &amp; Guide
+      </button>
+    </nav>
+    <nav class="citizen-nav" id="citizen-nav" aria-label="Resident portal sections" hidden>
+      <a href="#resident-services">Find a service</a>
+      <a href="#resident-track">Track a request</a>
+      <a href="#resident-money">Council spending</a>
+      <a href="#resident-decisions">Local decisions</a>
+    </nav>
+  </header>
+
+  <main id="auth-portal" class="container" aria-labelledby="auth-heading">
+    <div class="auth-layout">
+      <section class="panel auth-intro" aria-labelledby="auth-heading">
+        <span class="badge badge-blue">Barnet Council services</span>
+        <h2 id="auth-heading">Welcome to the unified portal</h2>
+        <p>Choose the account type that matches how you use council services. Residents see public information and sample service journeys. Council staff use the assurance and audit workspace.</p>
+        <div class="auth-note" role="note">
+          <strong>Front-end prototype only:</strong> Sign-in and registration below do not authenticate an account or contact a server. Do not enter a real password. Secure accounts require a council identity provider and server-side role checks.
+        </div>
+        <h3>Different access for different needs</h3>
+        <ul>
+          <li><strong>Resident / community member:</strong> find services, review public savings information and try the local-only request demo.</li>
+          <li><strong>Council officer / GARMS:</strong> review audit actions, directorate delivery and assurance information.</li>
+        </ul>
+        <p>For real resident services, visit <a href="https://www.barnet.gov.uk/" target="_blank" rel="noopener noreferrer">Barnet Council’s official website</a>.</p>
+      </section>
+
+      <section class="panel auth-panel" aria-labelledby="auth-form-heading">
+        <div class="auth-role-buttons" role="group" aria-label="Choose account role">
+          <button type="button" class="auth-role-button" data-auth-role="resident" aria-pressed="true">Resident / community member</button>
+          <button type="button" class="auth-role-button" data-auth-role="staff" aria-pressed="false">Council officer / GARMS</button>
+        </div>
+        <p id="auth-role-summary" class="section-note">Access public service information and resident request demonstrations.</p>
+        <div class="auth-switch" role="group" aria-label="Sign in or create account">
+          <button type="button" id="auth-signin-tab" aria-pressed="true">Sign in</button>
+          <button type="button" id="auth-signup-tab" aria-pressed="false">Create account</button>
+        </div>
+        <h2 id="auth-form-heading">Sign in to the Resident Portal</h2>
+        <form id="auth-form">
+          <div class="field-group" id="auth-name-field" hidden>
+            <label for="auth-name">Your name</label>
+            <input type="text" id="auth-name" name="name" autocomplete="name" maxlength="100">
+          </div>
+          <div class="field-group" id="auth-email-field">
+            <label for="auth-email" id="auth-email-label">Email address</label>
+            <input type="email" id="auth-email" name="email" autocomplete="username" required>
+          </div>
+          <div class="field-group" id="auth-invite-field" hidden>
+            <label for="auth-invite">Staff invitation code</label>
+            <input type="text" id="auth-invite" name="invite" autocomplete="off">
+            <span class="section-note">This prototype checks only that a value is entered; it does not validate staff eligibility.</span>
+          </div>
+          <div class="field-group" id="auth-password-field">
+            <label for="auth-password">Prototype password</label>
+            <input type="password" id="auth-password" name="password" autocomplete="current-password" minlength="12" required>
+          </div>
+          <div class="field-group" id="auth-confirm-field" hidden>
+            <label for="auth-confirm">Confirm prototype password</label>
+            <input type="password" id="auth-confirm" name="confirm" autocomplete="new-password" minlength="12">
+          </div>
+          <div class="field-group" id="auth-terms-field" hidden>
+            <label><input type="checkbox" id="auth-demo-acknowledge" required> I understand this creates no real account and does not store my password.</label>
+          </div>
+          <button type="submit" class="btn btn-primary" id="auth-submit">Continue to Resident Demo</button>
+          <button type="button" class="btn btn-secondary" id="auth-reset-password">Forgot your password?</button>
+          <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
+        </form>
+        <button type="button" class="btn btn-secondary" id="continue-as-guest">Explore public information as a guest</button>
+        <p class="section-note">Public information is available without creating an account.</p>
+        <p class="section-note">Council staff self-registration must be restricted to verified work accounts and administrator-approved invitations in a production system.</p>
+      </section>
+    </div>
+  </main>
+
+  <main id="main-content" class="container" hidden>
+    <div id="page-announcer" class="sr-only" aria-live="polite"></div>
+
+    <!-- PAGE 1: EXECUTIVE OVERVIEW -->
+    <section id="page-overview" class="page-view active" aria-labelledby="heading-overview">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-overview">Executive Assurance Overview</h2>
+          <p>Unified scrutiny summary replacing static PDF committee packs for Q3 2026/27.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-jump="audit">
+          Review Overdue Audit Actions →
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <p class="kpi-label">Annual Savings Delivered</p>
+          <p class="kpi-value">£29.8M <span style="font-size:1rem;font-weight:600;color:var(--text-muted)">/ £36.0M</span></p>
+          <div class="kpi-foot">
+            <span>82.8% verified</span>
+            <span class="badge badge-green">✓ On Track</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <p class="kpi-label">Exceptional Financial Support</p>
+          <p class="kpi-value">£14.2M</p>
+          <div class="kpi-foot">
+            <span>£3.8M buffer left</span>
+            <span class="badge badge-amber">⚠ At Risk</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <p class="kpi-label">High-Priority Audit Actions</p>
+          <p class="kpi-value" id="overview-overdue-count">2 Overdue</p>
+          <div class="kpi-foot">
+            <span id="overview-total-count">Out of 10 tracked items</span>
+            <span class="badge badge-red">✗ Action Needed</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <p class="kpi-label">Connected Prevention Households</p>
+          <p class="kpi-value">312</p>
+          <div class="kpi-foot">
+            <span>Early outreach active</span>
+            <span class="badge badge-green">✓ Active</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Top Priority Scrutiny Items</h3>
+            <button type="button" class="btn btn-secondary" data-jump="audit">Open Full Register</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Priority Governance and Audit Items</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Ref</th>
+                  <th scope="col">Governance Item</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>AUD-101</strong></td>
+                  <td>Capital Programme Stage-Gate Sign-off Controls</td>
+                  <td><span class="badge badge-red">✗ Overdue</span></td>
+                </tr>
+                <tr>
+                  <td><strong>AUD-115</strong></td>
+                  <td>Savings Delivery Monthly Variance Escalation</td>
+                  <td><span class="badge badge-red">✗ Overdue</span></td>
+                </tr>
+                <tr>
+                  <td><strong>AUD-109</strong></td>
+                  <td>High-Cost Children's Placement Panel Review</td>
+                  <td><span class="badge badge-amber">⚠ At Risk</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Directorate Readiness Summary</h3>
+            <button type="button" class="btn btn-secondary" data-jump="savings">View Savings Detail</button>
+          </div>
+          <ul class="progress-list">
+            <li>
+              <div class="progress-meta">
+                <span>Environment</span>
+                <span>92% (£6.9M / £7.5M)</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Environment and Waste savings 92 percent">
+                <div class="progress-fill fill-green" style="width:92%"></div>
+              </div>
+            </li>
+            <li>
+              <div class="progress-meta">
+                <span>Communities, Adults and Health</span>
+                <span>86% (£11.2M / £13.0M)</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="Adults and Health savings 86 percent">
+                <div class="progress-fill fill-green" style="width:86%"></div>
+              </div>
+            </li>
+            <li>
+              <div class="progress-meta">
+                <span>Children and Families</span>
+                <span>66% (£5.4M / £8.2M)</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="Children and Families savings 66 percent">
+                <div class="progress-fill fill-amber" style="width:66%"></div>
+              </div>
+            </li>
+            <li>
+              <div class="progress-meta">
+                <span>Growth</span>
+                <span>79% (£2.3M / £2.9M)</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100" aria-label="Growth savings 79 percent">
+                <div class="progress-fill fill-amber" style="width:79%"></div>
+              </div>
+            </li>
+            <li>
+              <div class="progress-meta">
+                <span>Finance</span>
+                <span>88% (£1.5M / £1.7M)</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Finance savings 88 percent">
+                <div class="progress-fill fill-green" style="width:88%"></div>
+              </div>
+            </li>
+            <li>
+              <div class="progress-meta">
+                <span>Assurance and Public Protection</span>
+                <span>93% (£1.3M / £1.4M)</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" aria-label="Assurance and Public Protection savings 93 percent">
+                <div class="progress-fill fill-green" style="width:93%"></div>
+              </div>
+            </li>
+            <li>
+              <div class="progress-meta">
+                <span>Strategy and Innovation</span>
+                <span>92% (£1.2M / £1.3M)</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Strategy and Innovation savings 92 percent">
+                <div class="progress-fill fill-green" style="width:92%"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: SAVINGS & BUDGET DELIVERY -->
+    <section id="page-savings" class="page-view" aria-labelledby="heading-savings">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-savings">Savings &amp; Budget Delivery Tracker</h2>
+          <p>Directorate-by-directorate savings realization and Exceptional Financial Support monitoring.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="toggle-savings-view" aria-expanded="false">
+          Switch to Accessible Table View
+        </button>
+      </div>
+
+      <div id="savings-visual-panel" class="panel" style="margin-bottom:1.5rem">
+        <div class="panel-header">
+          <h3>2026/27 Savings Realization by Directorate</h3>
+          <span class="badge badge-green">✓ £29.8M Verified of £36.0M Target</span>
+        </div>
+        <ul class="progress-list">
+          <li>
+            <div class="progress-meta">
+              <span>Communities, Adults and Health — Adult Social Care Reablement, Public Health &amp; Leisure</span>
+              <span>£11.2M / £13.0M (86%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="Adults and Health 86 percent">
+              <div class="progress-fill fill-green" style="width:86%"></div>
+            </div>
+          </li>
+          <li>
+            <div class="progress-meta">
+              <span>Children and Families — Placement Step-Down, Safeguarding, Libraries &amp; BELS</span>
+              <span>£5.4M / £8.2M (66%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="Children and Families 66 percent">
+              <div class="progress-fill fill-amber" style="width:66%"></div>
+            </div>
+          </li>
+          <li>
+            <div class="progress-meta">
+              <span>Environment — Highways &amp; Engineering, LED Lighting, Waste &amp; Parks</span>
+              <span>£6.9M / £7.5M (92%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Environment and Waste 92 percent">
+              <div class="progress-fill fill-green" style="width:92%"></div>
+            </div>
+          </li>
+          <li>
+            <div class="progress-meta">
+              <span>Growth — Planning, Building Control, Regeneration &amp; Estates</span>
+              <span>£2.3M / £2.9M (79%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100" aria-label="Growth savings 79 percent">
+              <div class="progress-fill fill-amber" style="width:79%"></div>
+            </div>
+          </li>
+          <li>
+            <div class="progress-meta">
+              <span>Finance — Corporate Budgeting, Pensions, Revenues &amp; Exchequer</span>
+              <span>£1.5M / £1.7M (88%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Finance savings 88 percent">
+              <div class="progress-fill fill-green" style="width:88%"></div>
+            </div>
+          </li>
+          <li>
+            <div class="progress-meta">
+              <span>Assurance and Public Protection — Internal Audit, GARMS Governance, Legal &amp; Community Safety</span>
+              <span>£1.3M / £1.4M (93%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100" aria-label="Assurance and Public Protection savings 93 percent">
+              <div class="progress-fill fill-green" style="width:93%"></div>
+            </div>
+          </li>
+          <li>
+            <div class="progress-meta">
+              <span>Strategy and Innovation — Digital &amp; IT Systems, Business Intelligence, HR &amp; Customer Experience</span>
+              <span>£1.2M / £1.3M (92%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Strategy and Innovation savings 92 percent">
+              <div class="progress-fill fill-green" style="width:92%"></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div id="savings-table-panel" class="panel" hidden="" style="margin-bottom:1.5rem">
+        <div class="table-wrap">
+          <table>
+            <caption>2026/27 Directorate Savings Realization Breakdown</caption>
+            <thead>
+              <tr>
+                <th scope="col">Official Directorate</th>
+                <th scope="col">Core Service Scope</th>
+                <th scope="col">Verified Savings</th>
+                <th scope="col">Target</th>
+                <th scope="col">Delivery %</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Environment</td>
+                <td>Highways &amp; Engineering, LED Lighting, Waste &amp; Parks</td>
+                <td>£6.9M</td>
+                <td>£7.5M</td>
+                <td>92%</td>
+                <td><span class="badge badge-green">✓ On Track</span></td>
+              </tr>
+              <tr>
+                <td>Communities, Adults and Health</td>
+                <td>Adult Social Care Reablement, Public Health &amp; Leisure</td>
+                <td>£11.2M</td>
+                <td>£13.0M</td>
+                <td>86%</td>
+                <td><span class="badge badge-green">✓ On Track</span></td>
+              </tr>
+              <tr>
+                <td>Children and Families</td>
+                <td>Placement Step-Down, Safeguarding, Libraries &amp; BELS</td>
+                <td>£5.4M</td>
+                <td>£8.2M</td>
+                <td>66%</td>
+                <td><span class="badge badge-amber">⚠ At Risk</span></td>
+              </tr>
+              <tr>
+                <td>Growth</td>
+                <td>Planning, Building Control, Regeneration &amp; Estates</td>
+                <td>£2.3M</td>
+                <td>£2.9M</td>
+                <td>79%</td>
+                <td><span class="badge badge-green">✓ On Track</span></td>
+              </tr>
+              <tr>
+                <td>Finance</td>
+                <td>Corporate Budgeting, Pensions, Revenues &amp; Exchequer</td>
+                <td>£1.5M</td>
+                <td>£1.7M</td>
+                <td>88%</td>
+                <td><span class="badge badge-green">✓ On Track</span></td>
+              </tr>
+              <tr>
+                <td>Assurance and Public Protection</td>
+                <td>Internal Audit, GARMS Governance, Legal &amp; Community Safety</td>
+                <td>£1.3M</td>
+                <td>£1.4M</td>
+                <td>93%</td>
+                <td><span class="badge badge-green">✓ On Track</span></td>
+              </tr>
+              <tr>
+                <td>Strategy and Innovation</td>
+                <td>Digital &amp; IT Systems, Business Intelligence, HR &amp; Customer Experience</td>
+                <td>£1.2M</td>
+                <td>£1.3M</td>
+                <td>92%</td>
+                <td><span class="badge badge-green">✓ On Track</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="stress-test-heading">
+        <div class="panel-header">
+          <div>
+            <h3 id="stress-test-heading">EFS Borrowing Cost &amp; HRA Deficit Stress Tester</h3>
+            <p class="section-note">Adjust the assumptions to compare estimated EFS interest costs with projected HRA reserves through 2027/28.</p>
+          </div>
+          <span class="badge badge-amber">Illustrative scenario</span>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="field-group">
+              <label for="efs-balance">Assumed EFS borrowing balance</label>
+              <output class="range-value" id="efs-balance-output" for="efs-balance" aria-live="polite">£14.2m</output>
+              <input class="range-control" type="range" id="efs-balance" min="0" max="30" step="0.1" value="14.2">
+            </div>
+            <div class="field-group" style="margin-top:1rem">
+              <label for="efs-rate">Annual borrowing interest rate</label>
+              <output class="range-value" id="efs-rate-output" for="efs-rate" aria-live="polite">5.00%</output>
+              <input class="range-control" type="range" id="efs-rate" min="0" max="10" step="0.25" value="5">
+            </div>
+            <div class="field-group" style="margin-top:1rem">
+              <label for="hra-reserve">Starting HRA reserve</label>
+              <output class="range-value" id="hra-reserve-output" for="hra-reserve" aria-live="polite">£8.0m</output>
+              <input class="range-control" type="range" id="hra-reserve" min="0" max="30" step="0.1" value="8">
+            </div>
+            <div class="field-group" style="margin-top:1rem">
+              <label for="hra-deficit">Assumed annual HRA deficit</label>
+              <output class="range-value" id="hra-deficit-output" for="hra-deficit" aria-live="polite">£2.5m</output>
+              <input class="range-control" type="range" id="hra-deficit" min="0" max="10" step="0.1" value="2.5">
+            </div>
+          </div>
+          <div>
+            <div class="table-wrap">
+              <table>
+                <caption>Illustrative year-end stress scenario</caption>
+                <thead>
+                  <tr><th scope="col">Financial year</th><th scope="col">EFS interest (annual)</th><th scope="col">Interest (cumulative)</th><th scope="col">HRA reserve / (deficit)</th></tr>
+                </thead>
+                <tbody id="efs-hra-results"></tbody>
+              </table>
+            </div>
+            <p class="section-note" id="stress-summary" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="data-note">Scenario only, not a forecast or approved budget. The estimate assumes a flat outstanding balance and rate, simple annual interest, and the same HRA deficit in each year; it excludes repayments, new borrowing, inflation and other reserve movements. Replace assumptions with Finance-approved data before decision-making.</p>
+      </section>
+    </section>
+
+    <!-- PAGE 3: AUDIT & RISK REGISTER -->
+    <section id="page-audit" class="page-view" aria-labelledby="heading-audit">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-audit">Internal Audit &amp; Assurance Corrective Action Register</h2>
+          <p>First-line accountability tracker for Barnet’s seven directorates and external assurance recommendations.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="open-new-action-modal">
+          + Log New Audit Action
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="role-mode" style="margin-bottom:1rem">
+          <span id="role-mode-badge" class="badge badge-blue">Public Scrutiny Mode</span>
+          <button type="button" class="btn btn-secondary" id="role-mode-toggle" aria-pressed="false">
+            Switch to Internal Officer / GARMS Mode
+          </button>
+          <span id="role-mode-description" class="section-note" style="margin:0">Officer names and personal data are masked in this view.</span>
+        </div>
+        <p class="section-note">Demonstration role switch only. Production access must be enforced by authenticated server-side permissions.</p>
+        <div class="filter-bar" role="search" aria-label="Filter Audit Actions">
+          <div class="field-group">
+            <label for="search-input">Search action or ID</label>
+            <input type="search" id="search-input" placeholder="e.g. AUD-101, Capital, Officer...">
+          </div>
+
+          <div class="field-group">
+            <label for="dept-filter">Directorate</label>
+            <select id="dept-filter">
+              <option value="ALL">All Directorates</option>
+              <option value="Environment">Environment</option>
+              <option value="Communities, Adults and Health">Communities, Adults and Health</option>
+              <option value="Children and Families">Children and Families</option>
+              <option value="Growth">Growth</option>
+              <option value="Finance">Finance</option>
+              <option value="Assurance and Public Protection">Assurance and Public Protection</option>
+              <option value="Strategy and Innovation">Strategy and Innovation</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="status-filter">Assurance Status</label>
+            <select id="status-filter">
+              <option value="ALL">All Statuses</option>
+              <option value="Overdue">Overdue</option>
+              <option value="At Risk">At Risk</option>
+              <option value="On Track">On Track</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="reset-filters">Reset</button>
+        </div>
+
+        <p id="result-count" style="font-size:0.88rem;font-weight:600;color:var(--text-muted);margin:0 0 0.75rem;" aria-live="polite">Showing 10 of 10 actions</p>
+        <p class="section-note">The root-cause and financial-exposure values in councillor digests are illustrative; confirm facts and decisions with the accountable service before committee use.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Audit and Assurance Corrective Actions</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ref ID</th>
+                <th scope="col">Corrective Action</th>
+                <th scope="col">Directorate</th>
+                <th scope="col">Lead Officer</th>
+                <th scope="col">Target Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Scrutiny / brief</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: HIGHWAYS & ENGINEERING -->
+    <section id="page-highways" class="page-view" aria-labelledby="heading-highways">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-highways">Highways &amp; Engineering Hub</h2>
+          <p>Brings FixMyStreet inspections, Network Recovery Programme budgets and streetworks cost recovery into one scrutiny view.</p>
+        </div>
+        <span class="badge badge-blue">Environment Directorate</span>
+      </div>
+
+      <div class="metric-grid" aria-label="Highways performance summary">
+        <article class="metric-card"><span>FixMyStreet inspection standard</span><strong>10 days</strong><span>Target from report to inspection</span></article>
+        <article class="metric-card"><span>NRP capital programme</span><strong>£12.6M</strong><span>Illustrative programme allocation</span></article>
+        <article class="metric-card"><span>Active Section 74 permits</span><strong>12</strong><span>Streetworks requiring monitoring</span></article>
+        <article class="metric-card"><span>Section 133 recovered</span><strong>£52.3k</strong><span>Illustrative developer cost recovery</span></article>
+      </div>
+
+      <p class="section-note">Illustrative demonstration records only; connect the production portal to validated service feeds before using these figures for decisions.</p>
+
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Network Recovery Programme (NRP)</h3>
+            <span class="badge badge-amber">71% profiled</span>
+          </div>
+          <p>Capital resurfacing schemes are linked to audit stage-gates, delivery milestones and verified savings.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Illustrative NRP capital position</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Position</th></tr></thead>
+              <tbody>
+                <tr><td>Programme allocation</td><td>£12.6M</td></tr>
+                <tr><td>Committed schemes</td><td>£8.9M</td></tr>
+                <tr><td>Current quarter spend</td><td>£3.1M</td></tr>
+                <tr><td>Next scrutiny gate</td><td>Q4 scheme assurance review</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="btn btn-secondary" data-jump="audit" style="margin-top:1rem">Review NRP audit stage-gates</button>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3>Streetworks &amp; Developer Recovery</h3>
+            <span class="badge badge-green">Sections 74 &amp; 133</span>
+          </div>
+          <p><strong>Section 74:</strong> Track utility works permits, overruns and inspection evidence.</p>
+          <p><strong>Section 133:</strong> Reconcile developer charges, invoices and recovered costs in a single ledger.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Illustrative Section 74 utility streetworks permits</caption>
+              <thead><tr><th scope="col">Permit ref</th><th scope="col">Works owner</th><th scope="col">Ward</th><th scope="col">Overrun</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><td>S74-028</td><td>Northline Utilities</td><td>East Barnet</td><td>2 days</td><td><span class="badge badge-amber">⚠ Review</span></td></tr>
+                <tr><td>S74-031</td><td>Metro Water Services</td><td>High Barnet</td><td>0 days</td><td><span class="badge badge-green">✓ Within permit</span></td></tr>
+                <tr><td>S74-036</td><td>City Energy Works</td><td>Totteridge</td><td>4 days</td><td><span class="badge badge-red">✗ Overrun</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="margin-top:1rem">
+            <table>
+              <caption>Illustrative Section 133 developer cost-recovery ledger</caption>
+              <thead><tr><th scope="col">Ledger ref</th><th scope="col">Developer</th><th scope="col">Invoiced</th><th scope="col">Recovered</th><th scope="col">Balance</th></tr></thead>
+              <tbody>
+                <tr><td>S133-014</td><td>North Borough Developments</td><td>£32,400</td><td>£25,100</td><td>£7,300</td></tr>
+                <tr><td>S133-018</td><td>Civic Estates Group</td><td>£36,050</td><td>£27,200</td><td>£8,850</td></tr>
+                <tr><th scope="row">Total</th><td>2 accounts</td><td>£68,450</td><td>£52,300</td><td>£16,150</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Ward-Level 10-Day Inspection SLA</h3>
+          <span class="badge badge-blue">Repeat-defect hotspots included</span>
+        </div>
+        <div class="filter-bar" role="search" aria-label="Filter highway inspection records">
+          <div class="field-group">
+            <label for="highways-search">Search ward or defect</label>
+            <input type="search" id="highways-search" placeholder="e.g. East Barnet, pothole..." />
+          </div>
+          <div class="field-group">
+            <label for="highways-status-filter">Inspection status</label>
+            <select id="highways-status-filter">
+              <option value="ALL">All statuses</option>
+              <option value="Within SLA">Within SLA</option>
+              <option value="Due soon">Due soon</option>
+              <option value="Overdue">Overdue</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" id="reset-highways-filters">Reset</button>
+        </div>
+        <p id="highways-result-count" class="section-note" aria-live="polite">Showing 4 of 4 illustrative inspection records</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Illustrative FixMyStreet inspection and repeat-hotspot records</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ward</th>
+                <th scope="col">Defect / location</th>
+                <th scope="col">Reported</th>
+                <th scope="col">Inspection due</th>
+                <th scope="col">Status</th>
+                <th scope="col">Repeat reports (90 days)</th>
+              </tr>
+            </thead>
+            <tbody id="highways-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONNECTED PREVENTION -->
+    <section id="page-prevention" class="page-view" aria-labelledby="heading-prevention">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-prevention">Connected Prevention Intelligence Hub</h2>
+          <p>Cross-service early intervention signals linking Housing, Revenues, and Social Care datasets.</p>
+        </div>
+        <span class="badge badge-amber">Illustrative data lineage</span>
+      </div>
+      <p class="section-note">Source labels, freshness and quality scores are sample values; no live council data feeds are connected in this prototype.</p>
+
+      <div class="three-col">
+        <article class="signal-card">
+          <div>
+            <span class="badge badge-amber" style="margin-bottom:0.65rem">⚠ Housing + IoT Sensors</span>
+            <h3>Damp &amp; Mould Early Intervention</h3>
+            <p class="signal-stat" style="margin:0.5rem 0">48 Properties</p>
+            <p style="margin:0;color:var(--text-secondary);font-size:0.92rem">
+              Social housing homes flagged with sustained winter humidity &gt;75% and open repair tickets exceeding 14 days.
+            </p>
+          </div>
+          <p style="margin:0;font-size:0.88rem;padding-top:0.75rem;border-top:1px solid var(--border-color)">
+            <strong>Action:</strong> Priority surveyor visits scheduled across 4 wards.
+          </p>
+          <div class="lineage-list" aria-label="Data lineage and quality">
+            <span class="badge badge-blue">Golden record: Barnet Homes Repairs + Property Sensors</span>
+            <span class="badge badge-amber">Freshness: 4 hours</span>
+            <span class="badge badge-green">Quality: 96 / 100</span>
+          </div>
+        </article>
+
+        <article class="signal-card">
+          <div>
+            <span class="badge badge-red" style="margin-bottom:0.65rem">✗ Revenues + Housing</span>
+            <h3>Homelessness Prevention Outreach</h3>
+            <p class="signal-stat" style="margin:0.5rem 0">129 Households</p>
+            <p style="margin:0;color:var(--text-secondary);font-size:0.92rem">
+              Residents with consecutive Council Tax arrears matched with welfare benefit entitlement checks prior to enforcement.
+            </p>
+          </div>
+          <p style="margin:0;font-size:0.88rem;padding-top:0.75rem;border-top:1px solid var(--border-color)">
+            <strong>Action:</strong> £184k in unclaimed Discretionary Housing Payments unlocked.
+          </p>
+          <div class="lineage-list" aria-label="Data lineage and quality">
+            <span class="badge badge-blue">Golden record: Oracle ERP + Revenues + Barnet Homes</span>
+            <span class="badge badge-amber">Freshness: 6 hours</span>
+            <span class="badge badge-green">Quality: 94 / 100</span>
+          </div>
+        </article>
+
+        <article class="signal-card">
+          <div>
+            <span class="badge badge-green" style="margin-bottom:0.65rem">✓ Health + Adult Care</span>
+            <h3>Hospital Discharge Reablement</h3>
+            <p class="signal-stat" style="margin:0.5rem 0">2.6 Days Avg</p>
+            <p style="margin:0;color:var(--text-secondary);font-size:0.92rem">
+              Down from 4.8 days via shared care-home bed availability visibility with local NHS acute trusts.
+            </p>
+          </div>
+          <p style="margin:0;font-size:0.88rem;padding-top:0.75rem;border-top:1px solid var(--border-color)">
+            <strong>Action:</strong> 420 acute hospital bed-days saved in Q3.
+          </p>
+          <div class="lineage-list" aria-label="Data lineage and quality">
+            <span class="badge badge-blue">Golden record: NHS Spine + Adult Social Care</span>
+            <span class="badge badge-amber">Freshness: 2 hours</span>
+            <span class="badge badge-green">Quality: 98 / 100</span>
+          </div>
+        </article>
+      </div>
+
+      <section class="panel" aria-labelledby="digital-inclusion-heading">
+        <div class="panel-header">
+          <div>
+            <h3 id="digital-inclusion-heading">Digital Inclusion &amp; BOOST Outreach Overlay</h3>
+            <p class="section-note">Use ward-level exclusion risk to plan assisted access, not to restrict or automate an individual’s service.</p>
+          </div>
+          <span class="badge badge-blue">40 Digital Champions</span>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><strong>40</strong><span>Digital Champions referenced in this planning view</span></article>
+          <article class="metric-card"><strong>BOOST</strong><span>Community hubs and assisted digital support routes</span></article>
+          <article class="metric-card"><strong>Ward-level</strong><span>Aggregate index only; no individual profiling</span></article>
+        </div>
+        <div class="filter-bar">
+          <div class="field-group">
+            <label for="digital-risk-filter">Filter ward risk</label>
+            <select id="digital-risk-filter">
+              <option value="ALL">All risk levels</option>
+              <option value="High">High (70–100)</option>
+              <option value="Elevated">Elevated (50–69)</option>
+              <option value="Moderate">Moderate (30–49)</option>
+              <option value="Lower">Lower (0–29)</option>
+            </select>
+          </div>
+        </div>
+        <p id="digital-risk-result-count" class="section-note" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <caption>Illustrative ward-level Digital Exclusion Risk Index and outreach planning</caption>
+            <thead>
+              <tr><th scope="col">Ward</th><th scope="col">Risk index (0–100)</th><th scope="col">Risk band</th><th scope="col">Support route</th><th scope="col">Inclusive service action</th></tr>
+            </thead>
+            <tbody id="digital-risk-tbody"></tbody>
+          </table>
+        </div>
+        <p class="data-note" style="margin-top:1rem">Illustrative ward scores and hub coverage only; they are not current official Barnet statistics. Validate with communities and service owners. Always keep telephone, face-to-face and other non-digital routes available, and never use this index to deny or delay support.</p>
+      </section>
+    </section>
+
+    <!-- PAGE 6: SUBSIDIARY & LATCO GOVERNANCE -->
+    <section id="page-subsidiaries" class="page-view" aria-labelledby="heading-subsidiaries">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-subsidiaries">Subsidiary &amp; LATCo Governance Tracker</h2>
+          <p>Bring audit sign-off, management fee oversight and housing repair performance into one governance view.</p>
+        </div>
+        <span class="badge badge-blue">Barnet Group • BELS</span>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card"><strong id="subsidiary-entity-count">3</strong><span>Illustrative entities tracked</span></article>
+        <article class="metric-card"><strong id="subsidiary-signoff-count">1 / 3</strong><span>Audit sign-offs completed</span></article>
+        <article class="metric-card"><strong id="subsidiary-fee-total">£8.5m</strong><span>Illustrative management fee / charge profile</span></article>
+        <article class="metric-card"><strong>87%</strong><span>Barnet Homes repair SLA shown vs 90% target</span></article>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Governance, fees and service-level oversight</h3>
+          <span class="badge badge-amber">Illustrative records</span>
+        </div>
+        <div class="filter-bar">
+          <div class="field-group">
+            <label for="subsidiary-search">Search entity or group</label>
+            <input type="search" id="subsidiary-search" placeholder="e.g. Barnet Homes, BELS">
+          </div>
+          <div class="field-group">
+            <label for="subsidiary-status-filter">Audit sign-off status</label>
+            <select id="subsidiary-status-filter">
+              <option value="ALL">All statuses</option>
+              <option value="Signed off">Signed off</option>
+              <option value="In progress">In progress</option>
+              <option value="Awaiting evidence">Awaiting evidence</option>
+            </select>
+          </div>
+        </div>
+        <p id="subsidiary-result-count" class="section-note" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <caption>Illustrative subsidiary and LATCo governance tracker</caption>
+            <thead>
+              <tr><th scope="col">Entity / group</th><th scope="col">Audit sign-off</th><th scope="col">Review due</th><th scope="col">Management fee / charge</th><th scope="col">Housing repair SLA</th><th scope="col">Governance focus</th></tr>
+            </thead>
+            <tbody id="subsidiary-tbody"></tbody>
+          </table>
+        </div>
+        <p class="data-note" style="margin-top:1rem">Entity status, dates, fees and service levels here are sample data for the frontend design, not verified current Barnet Group or BELS reporting. Reconcile against approved accounts, shareholder agreements and service contracts before use.</p>
+      </div>
+    </section>
+
+    <!-- PAGE 7: CONTRACTS & INSOURCING -->
+    <section id="page-contracts" class="page-view" aria-labelledby="heading-contracts">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-contracts">Contracts &amp; Insourcing Risk Register</h2>
+          <p>Track high-value supplier transitions, contract expiry decisions, service levels and potential SLA penalties.</p>
+        </div>
+        <span class="badge badge-amber">Illustrative procurement register</span>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card"><strong id="contract-record-count">4</strong><span>Sample commercial records</span></article>
+        <article class="metric-card"><strong id="contract-transition-count">1</strong><span>High-risk transition example</span></article>
+        <article class="metric-card"><strong id="contract-penalty-total">£145,000</strong><span>Illustrative SLA penalty exposure</span></article>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Commercial risk and transition monitoring</h3>
+          <span class="badge badge-blue">Filter by Contracts &amp; Insourcing</span>
+        </div>
+        <div class="filter-bar" role="search" aria-label="Filter contract and insourcing risks">
+          <div class="field-group">
+            <label for="contract-search">Search contract or supplier</label>
+            <input type="search" id="contract-search" placeholder="e.g. Capita IT, housing repairs">
+          </div>
+          <div class="field-group">
+            <label for="contract-category-filter">Risk category</label>
+            <select id="contract-category-filter">
+              <option value="ALL">All categories</option>
+              <option value="Contracts &amp; Insourcing">Contracts &amp; Insourcing</option>
+              <option value="Supplier SLA Penalties">Supplier SLA Penalties</option>
+              <option value="Upcoming Expiry">Upcoming Expiry</option>
+            </select>
+          </div>
+        </div>
+        <p id="contract-result-count" class="section-note" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table>
+            <caption>Illustrative high-value contract, insourcing and supplier SLA register</caption>
+            <thead>
+              <tr><th scope="col">Service / supplier</th><th scope="col">Category</th><th scope="col">Annual value</th><th scope="col">Expiry / transition milestone</th><th scope="col">Service SLA</th><th scope="col">Penalty exposure</th><th scope="col">Risk status</th></tr>
+            </thead>
+            <tbody id="contract-tbody"></tbody>
+          </table>
+        </div>
+        <p class="data-note" style="margin-top:1rem">All suppliers, values, dates, SLAs and penalty figures are illustrative design data. The Capita IT entry demonstrates an insourcing transition workflow and must not be read as a verified statement of Barnet’s current contract or plans.</p>
+      </div>
+    </section>
+
+    <!-- PAGE 8: SYSTEM INTEGRATION & ARCHITECTURE -->
+    <section id="page-architecture" class="page-view" aria-labelledby="heading-architecture">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-architecture">System Integration &amp; Architecture</h2>
+          <p>One accessible scrutiny layer over the council’s existing operational systems—not a replacement for their source records.</p>
+        </div>
+        <span class="badge badge-green">Shared assurance view</span>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.5rem">
+        <div class="panel-header">
+          <h3>Connected Service Landscape</h3>
+          <span class="badge badge-blue">Source systems remain authoritative</span>
+        </div>
+        <div class="integration-grid">
+          <article class="integration-card">
+            <h3>ModernGov</h3>
+            <p>Committee agendas, decisions and scrutiny dates contextualise audit actions and escalation deadlines.</p>
+          </article>
+          <article class="integration-card">
+            <h3>Open Barnet</h3>
+            <p>Published performance, finance and transparency information supports public scrutiny and accessible reporting.</p>
+          </article>
+          <article class="integration-card">
+            <h3>FixMyStreet &amp; Highways</h3>
+            <p>Ward-level defect reports, 10-day inspection SLAs, repeat hotspots and NRP scheme milestones.</p>
+          </article>
+          <article class="integration-card">
+            <h3>iCasework</h3>
+            <p>Casework search and service response milestones, with personal data protected by role-based access.</p>
+          </article>
+          <article class="integration-card">
+            <h3>GARMS &amp; Internal Audit</h3>
+            <p>Risk ownership, recommendations, corrective actions and evidence status for authorised officers.</p>
+          </article>
+          <article class="integration-card">
+            <h3>Finance &amp; Revenues</h3>
+            <p>Savings verification, budget monitoring, Section 74 permit charges and Section 133 developer recovery.</p>
+          </article>
+          <article class="integration-card">
+            <h3>Data Lake &amp; Golden Records</h3>
+            <p>Connected Prevention lineage badges show source systems, freshness and quality scores alongside each aggregate signal.</p>
+          </article>
+          <article class="integration-card">
+            <h3>Subsidiaries &amp; Commercial</h3>
+            <p>Audit sign-off, management fee, housing repair SLA, contract expiry, supplier penalties and insourcing milestones.</p>
+          </article>
+          <article class="integration-card">
+            <h3>Digital Inclusion &amp; BOOST</h3>
+            <p>Aggregate ward risk supports Digital Champion outreach and assisted service routes; it does not profile individuals.</p>
+          </article>
+        </div>
+        <p class="section-note">Integration shown here is a frontend architecture model. Live data exchange requires approved APIs, data-sharing agreements, access controls, audit logging and service-owner validation.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>From Fragmented Service Tools to Unified Scrutiny</h3>
+          <button type="button" class="btn btn-secondary" data-jump="highways">Open Highways Hub</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Current service landscape and unified portal capabilities</caption>
+            <thead>
+              <tr>
+                <th scope="col">Council function</th>
+                <th scope="col">Current fragmented web system</th>
+                <th scope="col">Unified portal capability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Committee &amp; GARMS scrutiny</th>
+                <td>Static downloadable PDF packs and separate risk records</td>
+                <td>Live filterable register, instant role-aware CSV export and modal inspection</td>
+              </tr>
+              <tr>
+                <th scope="row">Directorate performance &amp; savings</th>
+                <td>Quarterly PDF tables and separate reporting tools</td>
+                <td>All seven official directorates tracked side-by-side with accessible table views</td>
+              </tr>
+              <tr>
+                <th scope="row">Highways &amp; streetworks</th>
+                <td>FixMyStreet, HIAMP reports and manual permit searches</td>
+                <td>10-day inspection SLA, NRP capital view, Section 74 permits and Section 133 ledger</td>
+              </tr>
+              <tr>
+                <th scope="row">Planning &amp; growth</th>
+                <td>Separate planning portal and infrastructure contribution statements</td>
+                <td>Growth directorate savings and infrastructure assurance in a shared scrutiny view</td>
+              </tr>
+              <tr>
+                <th scope="row">Public casework &amp; transparency</th>
+                <td>iCasework searches and Open Barnet publication journeys</td>
+                <td>Public-safe summaries with authorised officer drill-down and accessible exports</td>
+              </tr>
+              <tr>
+                <th scope="row">Subsidiary, LATCo &amp; procurement governance</th>
+                <td>Separate shareholder, audit, contract, expiry and supplier SLA records</td>
+                <td>Filtered governance tracker for Barnet Group, BELS, contracts, insourcing milestones and penalties</td>
+              </tr>
+              <tr>
+                <th scope="row">Connected prevention &amp; inclusion</th>
+                <td>Cross-system data quality and outreach coverage checked in separate reports</td>
+                <td>Source lineage, freshness, quality scores and an aggregate ward-level digital inclusion overlay</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: ACCESSIBILITY & GUIDE -->
+    <section id="page-accessibility" class="page-view" aria-labelledby="heading-accessibility">
+      <div class="page-banner">
+        <div>
+          <h2 id="heading-accessibility">WCAG 2.2 AA Accessibility &amp; Scrutiny Guide</h2>
+          <p>Built to comply with UK Public Sector Bodies Accessibility Regulations.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Built-In Accessibility Standards</h3>
+          <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:0.65rem;color:var(--text-secondary)">
+            <li><strong>Perceivable:</strong> Minimum 4.5:1 text contrast, High-Contrast/Large-Text toggle, and status badges combining color, icons, and text labels.</li>
+            <li><strong>Operable:</strong> Full keyboard navigation, visible amber focus rings, Skip-to-Content link, and Escape-key modal dismissal.</li>
+            <li><strong>Understandable:</strong> Plain-English headings, explicit form labels, and non-visual data table equivalents for all charts.</li>
+            <li><strong>Robust:</strong> Semantic HTML5 landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;dialog&gt;</code>) and ARIA live announcements.</li>
+            <li><strong>Privacy:</strong> Public Scrutiny masks officer names in audit rows, details and CSV exports. The internal-role switch is a frontend demonstration; production access requires authenticated server-side permissions.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Keyboard Navigation Shortcuts</h3>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Keyboard Shortcuts</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Key</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><kbd>Tab</kbd> / <kbd>Shift + Tab</kbd></td>
+                  <td>Move between navigation tabs, filters, and action buttons</td>
+                </tr>
+                <tr>
+                  <td><kbd>Enter</kbd> / <kbd>Space</kbd></td>
+                  <td>Switch pages, toggle chart views, or inspect an audit record</td>
+                </tr>
+                <tr>
+                  <td><kbd>Esc</kbd></td>
+                  <td>Close an open audit action dialog</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="citizen-portal" class="container citizen-portal" aria-labelledby="resident-heading" hidden>
+    <div id="resident-announcer" class="sr-only" aria-live="polite"></div>
+
+    <section class="citizen-hero" aria-labelledby="resident-heading">
+      <span class="badge badge-blue">Resident information</span>
+      <h2 id="resident-heading" tabindex="-1">Barnet services, in plain English</h2>
+      <p>Find help, report a local issue, check a request you made in this demo, and see how council savings are progressing.</p>
+      <div class="citizen-actions">
+        <button type="button" class="btn btn-primary" data-open-citizen-report data-category="Highways and pavements">Report a road or pavement issue</button>
+        <a class="btn btn-secondary" href="#resident-services">Find a council service</a>
+        <a class="btn btn-secondary" href="#resident-money">See council spending</a>
+      </div>
+      <div class="public-callout" role="note">
+        <strong>Prototype notice:</strong> This is a demonstration resident view. Forms create a temporary example on this page only; they do not contact Barnet Council. Do not enter personal or sensitive information.
+      </div>
+    </section>
+
+    <section id="resident-services" class="resident-section" aria-labelledby="resident-services-heading">
+      <h2 id="resident-services-heading">What do you need help with?</h2>
+      <p>Choose a topic to start a sample enquiry. For a real service or urgent help, use the official Barnet Council website.</p>
+      <div class="filter-bar" role="search" aria-label="Find resident services">
+        <div class="field-group">
+          <label for="resident-service-search">Search services</label>
+          <input type="search" id="resident-service-search" placeholder="Try roads, housing, council tax..." />
+        </div>
+      </div>
+      <div class="citizen-service-grid" id="resident-service-grid">
+        <article class="citizen-service-card" data-service-card data-search-terms="roads highways pavements potholes streetlights">
+          <span class="badge badge-blue">Roads and streets</span>
+          <h3>Highways and pavements</h3>
+          <p>Tell us about a pothole, damaged footway, streetlight or repeat road defect.</p>
+          <button type="button" class="btn btn-secondary" data-open-citizen-report data-category="Highways and pavements">Start a sample report</button>
+        </article>
+        <article class="citizen-service-card" data-service-card data-search-terms="council tax revenues benefits money">
+          <span class="badge badge-amber">Money and support</span>
+          <h3>Council Tax and benefits</h3>
+          <p>Find the right route for a Council Tax or benefits question. Never include account or bank details here.</p>
+          <button type="button" class="btn btn-secondary" data-open-citizen-report data-category="Council Tax or benefits">Start a sample enquiry</button>
+        </article>
+        <article class="citizen-service-card" data-service-card data-search-terms="housing homelessness repairs home">
+          <span class="badge badge-red">Housing</span>
+          <h3>Housing and homelessness</h3>
+          <p>Find housing help, homelessness support or information about a housing repair.</p>
+          <button type="button" class="btn btn-secondary" data-open-citizen-report data-category="Housing support">Start a sample enquiry</button>
+        </article>
+        <article class="citizen-service-card" data-service-card data-search-terms="bins recycling waste parks trees">
+          <span class="badge badge-green">Neighbourhoods</span>
+          <h3>Bins, recycling and parks</h3>
+          <p>Ask about waste collection, recycling, parks or another local public space.</p>
+          <button type="button" class="btn btn-secondary" data-open-citizen-report data-category="Waste, parks or public spaces">Start a sample enquiry</button>
+        </article>
+        <article class="citizen-service-card" data-service-card data-search-terms="planning building control development growth">
+          <span class="badge badge-blue">Planning and growth</span>
+          <h3>Planning and building control</h3>
+          <p>Find the right place for a planning, building control or development question.</p>
+          <button type="button" class="btn btn-secondary" data-open-citizen-report data-category="Planning and building control">Start a sample enquiry</button>
+        </article>
+        <article class="citizen-service-card" data-service-card data-search-terms="adult children family care health support">
+          <span class="badge badge-amber">Care and wellbeing</span>
+          <h3>Adult and family support</h3>
+          <p>Find information about adult social care, family support, public health or leisure.</p>
+          <button type="button" class="btn btn-secondary" data-open-citizen-report data-category="Adult and family support">Start a sample enquiry</button>
+        </article>
+      </div>
+      <p id="resident-service-empty" class="section-note" hidden>No services match that search. Try a broader term or visit the official council website.</p>
+      <p class="section-note">For live service information, visit <a href="https://www.barnet.gov.uk/" target="_blank" rel="noopener noreferrer">Barnet Council’s official website</a>.</p>
+    </section>
+
+    <div class="two-col">
+      <section id="resident-track" class="panel resident-section" aria-labelledby="resident-track-heading">
+        <h2 id="resident-track-heading">Track a request from this demo</h2>
+        <p>Enter the reference shown after creating a sample report in this browser session.</p>
+        <form id="resident-track-form">
+          <div class="field-group">
+            <label for="resident-track-reference">Demo reference number</label>
+            <input type="search" id="resident-track-reference" placeholder="e.g. DEMO-2026-0001" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:0.75rem">Check demo status</button>
+        </form>
+        <div id="resident-track-result" class="report-confirmation" role="status" hidden></div>
+        <p id="resident-report-count" class="section-note">No sample requests created in this session.</p>
+        <div class="table-wrap" id="resident-report-list-wrap" hidden>
+          <table>
+            <caption>Your sample requests in this browser session</caption>
+            <thead><tr><th scope="col">Reference</th><th scope="col">Service</th><th scope="col">Area</th><th scope="col">Created</th><th scope="col">Demo status</th></tr></thead>
+            <tbody id="resident-report-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel resident-section" aria-labelledby="resident-journey-heading">
+        <h2 id="resident-journey-heading">What happens when you contact the council?</h2>
+        <div class="resident-steps">
+          <article class="resident-step">
+            <strong aria-hidden="true">1</strong>
+            <h3>Choose a service</h3>
+            <p>Use the topic cards to find the service that can help.</p>
+          </article>
+          <article class="resident-step">
+            <strong aria-hidden="true">2</strong>
+            <h3>Send your request</h3>
+            <p>Use the official council service for a real request. This prototype does not send forms.</p>
+          </article>
+          <article class="resident-step">
+            <strong aria-hidden="true">3</strong>
+            <h3>Keep your reference</h3>
+            <p>Use the confirmation number from the real service to follow its instructions for updates.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section id="resident-money" class="panel resident-section" aria-labelledby="resident-money-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="resident-money-heading">How council savings are progressing</h2>
+          <p class="section-note">A plain-language summary of the seven directorates and the savings figures in this prototype.</p>
+        </div>
+        <span class="badge badge-blue">Q3 2026/27 • Illustrative</span>
+      </div>
+      <div class="resident-stat-grid">
+        <article class="resident-stat"><span>Verified savings shown</span><strong>£29.8M</strong></article>
+        <article class="resident-stat"><span>Annual target shown</span><strong>£36.0M</strong></article>
+        <article class="resident-stat"><span>Target achieved</span><strong>82.8%</strong></article>
+      </div>
+      <div class="public-callout">
+        These example figures are for demonstrating the portal, not an official financial statement. Check the council’s published budget reports before relying on them.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Illustrative 2026/27 savings by Barnet directorate</caption>
+          <thead>
+            <tr><th scope="col">Directorate</th><th scope="col">What this includes</th><th scope="col">Verified</th><th scope="col">Target</th><th scope="col">Progress</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Environment</th><td>Highways, lighting, waste and parks</td><td>£6.9M</td><td>£7.5M</td><td>92%</td><td>On track</td></tr>
+            <tr><th scope="row">Communities, Adults and Health</th><td>Adult social care, public health and leisure</td><td>£11.2M</td><td>£13.0M</td><td>86%</td><td>On track</td></tr>
+            <tr><th scope="row">Children and Families</th><td>Placement step-down, safeguarding, libraries and BELS</td><td>£5.4M</td><td>£8.2M</td><td>66%</td><td>At risk</td></tr>
+            <tr><th scope="row">Growth</th><td>Planning, building control, regeneration and estates</td><td>£2.3M</td><td>£2.9M</td><td>79%</td><td>On track</td></tr>
+            <tr><th scope="row">Finance</th><td>Budgeting, pensions, revenues and exchequer</td><td>£1.5M</td><td>£1.7M</td><td>88%</td><td>On track</td></tr>
+            <tr><th scope="row">Assurance and Public Protection</th><td>Audit, governance, legal and community safety</td><td>£1.3M</td><td>£1.4M</td><td>93%</td><td>On track</td></tr>
+            <tr><th scope="row">Strategy and Innovation</th><td>Digital, business intelligence, HR and customer experience</td><td>£1.2M</td><td>£1.3M</td><td>92%</td><td>On track</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="resident-decisions" class="resident-section" aria-labelledby="resident-decisions-heading">
+      <h2 id="resident-decisions-heading">Have your say and follow local decisions</h2>
+      <div class="three-col">
+        <article class="panel">
+          <span class="badge badge-blue">Public meetings</span>
+          <h3>Committee agendas and decisions</h3>
+          <p>Read meeting papers, watch scrutiny and find out how council decisions are made.</p>
+          <a class="btn btn-secondary" href="https://barnet.moderngov.co.uk/" target="_blank" rel="noopener noreferrer">Visit the public committee portal</a>
+        </article>
+        <article class="panel">
+          <span class="badge badge-amber">Consultations</span>
+          <h3>Share your views</h3>
+          <p>Look for open consultations and opportunities to comment on local plans and services.</p>
+          <a class="btn btn-secondary" href="https://www.barnet.gov.uk/" target="_blank" rel="noopener noreferrer">Find consultations on Barnet.gov.uk</a>
+        </article>
+        <article class="panel">
+          <span class="badge badge-green">Local services</span>
+          <h3>Report an issue through the real service</h3>
+          <p>For a real report, use the council’s official service rather than this demonstration form.</p>
+          <a class="btn btn-secondary" href="https://www.barnet.gov.uk/" target="_blank" rel="noopener noreferrer">Go to Barnet Council</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="resident-footer">
+      <strong>Your privacy matters.</strong> The sample forms on this page do not send or save information. Do not enter names, contact details, account numbers, health information or other personal data. For real services, use the official council website.
+    </div>
+  </main>
+
+  <footer id="portal-footer" hidden>
+    <span id="footer-identity">London Borough Assurance &amp; Scrutiny System</span>
+    <span id="footer-context">Reporting period: Q3 2026/27 • Last updated 26 December 2026</span>
+  </footer>
+
+  <dialog id="action-detail-dialog" aria-labelledby="detail-dialog-title">
+    <div class="modal-header">
+      <h3 id="detail-dialog-title">Audit action detail</h3>
+      <button type="button" class="btn btn-secondary" data-close-dialog="action-detail-dialog" aria-label="Close audit action detail">Close</button>
+    </div>
+    <div class="modal-body">
+      <dl class="detail-list" id="action-detail-list"></dl>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="action-detail-dialog">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="scrutiny-digest-dialog" aria-labelledby="scrutiny-digest-title">
+    <div class="modal-header">
+      <h3 id="scrutiny-digest-title">1-Page Councillor Scrutiny Digest</h3>
+      <button type="button" class="btn btn-secondary" data-close-dialog="scrutiny-digest-dialog" aria-label="Close scrutiny digest">Close</button>
+    </div>
+    <div class="modal-body" id="scrutiny-digest-content"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="scrutiny-digest-dialog">Close</button>
+      <button type="button" class="btn btn-primary" id="print-scrutiny-digest">Print 1-page digest</button>
+    </div>
+  </dialog>
+
+  <dialog id="new-action-dialog" aria-labelledby="new-action-title">
+    <form id="new-action-form">
+      <div class="modal-header">
+        <h3 id="new-action-title">Log a new audit action</h3>
+        <button type="button" class="btn btn-secondary" data-close-dialog="new-action-dialog" aria-label="Close new audit action form">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="new-action-name">Corrective action</label>
+          <input type="text" id="new-action-name" name="action" required="">
+        </div>
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="new-action-dept">Directorate</label>
+          <select id="new-action-dept" name="department" required="">
+            <option value="">Select a directorate</option>
+            <option>Environment</option>
+            <option>Communities, Adults and Health</option>
+            <option>Children and Families</option>
+            <option>Growth</option>
+            <option>Finance</option>
+            <option>Assurance and Public Protection</option>
+            <option>Strategy and Innovation</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="new-action-officer">Lead officer</label>
+          <input type="text" id="new-action-officer" name="officer" required="">
+        </div>
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="new-action-date">Target date</label>
+          <input type="date" id="new-action-date" name="date" required="">
+        </div>
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="new-action-root-cause">Root cause</label>
+          <textarea id="new-action-root-cause" name="rootCause" rows="2" maxlength="500" required></textarea>
+        </div>
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="new-action-exposure">Financial exposure (£)</label>
+          <input type="number" id="new-action-exposure" name="financialExposure" min="0" max="1000000000" step="1" required>
+        </div>
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="new-action-decision">Required committee decision</label>
+          <textarea id="new-action-decision" name="requiredDecision" rows="2" maxlength="500" required></textarea>
+        </div>
+        <div class="field-group">
+          <label for="new-action-status">Assurance status</label>
+          <select id="new-action-status" name="status" required="">
+            <option>On Track</option>
+            <option>At Risk</option>
+            <option>Overdue</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="new-action-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save action</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="citizen-report-dialog" aria-labelledby="citizen-report-title">
+    <form id="citizen-report-form">
+      <div class="modal-header">
+        <h3 id="citizen-report-title">Create a sample service request</h3>
+        <button type="button" class="btn btn-secondary" data-close-dialog="citizen-report-dialog" aria-label="Close sample service request">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="public-callout">
+          This is a demo only. Your request will not be sent to the council. Do not enter personal, financial or health information.
+        </div>
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="citizen-report-category">What is your request about?</label>
+          <select id="citizen-report-category" name="category" required>
+            <option value="Highways and pavements">Highways and pavements</option>
+            <option value="Council Tax or benefits">Council Tax or benefits</option>
+            <option value="Housing support">Housing support</option>
+            <option value="Waste, parks or public spaces">Waste, parks or public spaces</option>
+            <option value="Planning and building control">Planning and building control</option>
+            <option value="Adult and family support">Adult and family support</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin-bottom:0.85rem">
+          <label for="citizen-report-location">Area or nearby street (do not enter your home address)</label>
+          <input type="text" id="citizen-report-location" name="location" maxlength="100" required>
+        </div>
+        <div class="field-group">
+          <label for="citizen-report-details">Brief description (do not include personal details)</label>
+          <textarea id="citizen-report-details" name="details" rows="4" maxlength="400" required></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="citizen-report-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create demo reference</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const auditActions = [
+      {
+        id: "AUD-101",
+        action: "Capital Programme Stage-Gate Sign-off Controls",
+        department: "Finance",
+        officer: "A. Khan",
+        date: "2026-10-31",
+        status: "Overdue",
+        scrutiny: "Audit & Finance Committee"
+      },
+      {
+        id: "AUD-115",
+        action: "Savings Delivery Monthly Variance Escalation",
+        department: "Finance",
+        officer: "M. Patel",
+        date: "2026-11-15",
+        status: "Overdue",
+        scrutiny: "Policy & Resources Committee"
+      },
+      {
+        id: "AUD-109",
+        action: "High-Cost Children's Placement Panel Review",
+        department: "Children and Families",
+        officer: "S. Morgan",
+        date: "2026-12-12",
+        status: "At Risk",
+        scrutiny: "Children & Young People Committee"
+      },
+      {
+        id: "AUD-118",
+        action: "Ward-Level Highway Inspection SLA Evidence",
+        department: "Environment",
+        officer: "J. Williams",
+        date: "2027-01-20",
+        status: "On Track",
+        scrutiny: "Environment Committee"
+      },
+      {
+        id: "AUD-122",
+        action: "Cyber Incident Recovery Exercise",
+        department: "Strategy and Innovation",
+        officer: "R. Bell",
+        date: "2027-02-06",
+        status: "On Track",
+        scrutiny: "Audit & Finance Committee"
+      },
+      {
+        id: "AUD-125",
+        action: "Supplier Due-Diligence Record Remediation",
+        department: "Assurance and Public Protection",
+        officer: "D. Greene",
+        date: "2027-01-09",
+        status: "At Risk",
+        scrutiny: "Policy & Resources Committee"
+      },
+      {
+        id: "AUD-128",
+        action: "Section 74 Streetworks Permit Overrun Reconciliation",
+        department: "Environment",
+        officer: "L. Carter",
+        date: "2027-01-22",
+        status: "At Risk",
+        scrutiny: "Environment Committee"
+      },
+      {
+        id: "AUD-129",
+        action: "Network Recovery Programme Capital Stage-Gate Review",
+        department: "Growth",
+        officer: "P. Davies",
+        date: "2027-02-12",
+        status: "On Track",
+        scrutiny: "Growth Committee"
+      },
+      {
+        id: "AUD-130",
+        action: "Community Services Grant Monitoring Controls",
+        department: "Communities, Adults and Health",
+        officer: "N. Ahmed",
+        date: "2027-02-18",
+        status: "On Track",
+        scrutiny: "Communities & Wellbeing Committee"
+      },
+      {
+        id: "AUD-131",
+        action: "Section 133 Developer Cost-Recovery Ledger",
+        department: "Environment",
+        officer: "T. Evans",
+        date: "2027-02-25",
+        status: "On Track",
+        scrutiny: "Environment Committee"
+      }
+    ];
+
+    const auditDigestDetails = {
+      "AUD-101": { rootCause: "Approval evidence and stage-gate sign-off are not consistently retained in one auditable record.", financialExposure: 420000, requiredDecision: "Require a complete evidence pack before the next capital gateway and refer exceptions to Audit & Finance Committee." },
+      "AUD-115": { rootCause: "Monthly savings variance thresholds and escalation ownership are not consistently documented.", financialExposure: 685000, requiredDecision: "Approve a named monthly variance owner and escalation trigger for the next monitoring cycle." },
+      "AUD-109": { rootCause: "Placement review capacity and timely panel evidence are inconsistent.", financialExposure: 310000, requiredDecision: "Request a recovery plan with panel capacity, placement review dates and assurance evidence." },
+      "AUD-118": { rootCause: "Inspection completion evidence is not consistently linked to the highway service record.", financialExposure: 85000, requiredDecision: "Confirm evidence capture controls and review 10-day SLA exceptions at the next Environment Committee." },
+      "AUD-122": { rootCause: "Recovery exercise evidence and follow-up action ownership are incomplete.", financialExposure: 175000, requiredDecision: "Require a dated recovery-test plan and report unresolved critical actions to Audit & Finance Committee." },
+      "AUD-125": { rootCause: "Supplier due-diligence evidence is incomplete across the sampled high-value contracts.", financialExposure: 235000, requiredDecision: "Require contract owners to evidence due diligence and escalate any unmitigated supplier risk." },
+      "AUD-128": { rootCause: "Permit overrun evidence and charge reconciliation are not completed promptly.", financialExposure: 52300, requiredDecision: "Agree a monthly reconciliation owner and review unresolved Section 74 charges at Environment Committee." },
+      "AUD-129": { rootCause: "Capital scheme stage-gate evidence is not consistently consolidated before review.", financialExposure: 190000, requiredDecision: "Confirm evidence completion before the next Growth Committee capital gate." },
+      "AUD-130": { rootCause: "Grant monitoring evidence and financial reconciliation are not consistently complete.", financialExposure: 78000, requiredDecision: "Require a reconciled grant return and exception report before the next Communities & Wellbeing Committee." },
+      "AUD-131": { rootCause: "Developer invoices and recovered amounts are not reconciled within the expected cycle.", financialExposure: 16150, requiredDecision: "Agree a recovery timetable for outstanding balances and report exceptions to Environment Committee." }
+    };
+
+    const highwayInspections = [
+      { ward: "East Barnet", defect: "Repeat pothole reports — main route", reported: "2026-12-16", due: "2026-12-26", status: "Due soon", repeats: 4 },
+      { ward: "High Barnet", defect: "Footway surface damage", reported: "2026-12-11", due: "2026-12-21", status: "Overdue", repeats: 3 },
+      { ward: "Finchley Church End", defect: "Road marking visibility", reported: "2026-12-19", due: "2026-12-29", status: "Within SLA", repeats: 1 },
+      { ward: "Totteridge", defect: "Drainage and carriageway defect", reported: "2026-12-20", due: "2026-12-30", status: "Within SLA", repeats: 2 }
+    ];
+
+    const subsidiaryRecords = [
+      { entity: "Barnet Homes", group: "Barnet Group", auditStatus: "In progress", reviewDue: "2027-03-31", feeMillions: 4.8, repairSla: 87, repairTarget: 90, repairBacklog: 126, focus: "Close audit evidence gaps and recover housing repair timeliness." },
+      { entity: "Your Choice Barnet", group: "Barnet Group", auditStatus: "Signed off", reviewDue: "2026-09-30", feeMillions: 1.6, repairSla: null, repairTarget: null, repairBacklog: null, focus: "Monitor governance actions and service performance against the agreement." },
+      { entity: "Barnet Education and Learning Service (BELS)", group: "Education and Learning", auditStatus: "Awaiting evidence", reviewDue: "2027-01-31", feeMillions: 2.1, repairSla: null, repairTarget: null, repairBacklog: null, focus: "Obtain outstanding control evidence before the next sign-off review." }
+    ];
+
+    const contractRisks = [
+      { service: "IT Services insourcing transition", supplier: "Capita IT (illustrative example)", categories: ["Contracts & Insourcing", "Supplier SLA Penalties", "Upcoming Expiry"], annualValue: 8.4, expiry: "2027-03-31", milestone: "Cutover readiness review — 31 Mar 2027", sla: "92.4% availability / 99.5% target", penaltyExposure: 85000, status: "Transition at risk" },
+      { service: "Housing repairs framework", supplier: "Illustrative supplier record", categories: ["Supplier SLA Penalties", "Upcoming Expiry"], annualValue: 11.6, expiry: "2027-12-31", milestone: "Extension decision — 30 Jun 2027", sla: "86% jobs on time / 90% target", penaltyExposure: 42000, status: "SLA recovery required" },
+      { service: "Waste and street-scene services", supplier: "Illustrative supplier record", categories: ["Upcoming Expiry"], annualValue: 16.2, expiry: "2027-09-30", milestone: "Procurement decision due — 31 Mar 2027", sla: "97% service compliance / 98% target", penaltyExposure: 18000, status: "Renewal planning" },
+      { service: "Adult social care placements framework", supplier: "Illustrative framework record", categories: ["Contracts & Insourcing"], annualValue: 23.4, expiry: "2028-03-31", milestone: "Market review — Q2 2027", sla: "95% placement response / 95% target", penaltyExposure: 0, status: "Monitor" }
+    ];
+
+    const digitalInclusionRecords = [
+      { ward: "Grahame Park", score: 86, support: "BOOST hub + Digital Champion", action: "Offer assisted appointments and a printed service route." },
+      { ward: "Burnt Oak", score: 78, support: "BOOST hub + Digital Champion", action: "Promote face-to-face help and supported online access." },
+      { ward: "Colindale", score: 64, support: "Digital Champion outreach", action: "Check that digital forms work with assisted completion." },
+      { ward: "East Barnet", score: 42, support: "Digital Champion referral", action: "Keep telephone support visible alongside online services." },
+      { ward: "High Barnet", score: 27, support: "Standard offer + telephone route", action: "Maintain non-digital access and monitor service feedback." }
+    ];
+
+    let internalOfficerMode = false;
+    let authRole = null;
+    let selectedAuthRole = "resident";
+    let authFormMode = "signin";
+    const navTabs = [...document.querySelectorAll(".nav-tab")];
+    const pageViews = [...document.querySelectorAll(".page-view")];
+    const pageAnnouncer = document.getElementById("page-announcer");
+    const residentReports = [];
+    let residentSequence = 1;
+
+    function setPortalPerspective(isResident, updateAddress = true) {
+      const signedIn = authRole !== null;
+      const residentView = signedIn && isResident;
+      document.body.classList.toggle("citizen-mode", residentView);
+      document.getElementById("auth-portal").hidden = signedIn;
+      document.getElementById("main-nav").hidden = !signedIn || residentView;
+      document.getElementById("citizen-nav").hidden = !residentView;
+      document.getElementById("main-content").hidden = !signedIn || residentView;
+      document.getElementById("citizen-portal").hidden = !residentView;
+      document.getElementById("export-csv").hidden = !signedIn || residentView || authRole !== "staff";
+      document.getElementById("portal-mode-toggle").hidden = !signedIn || authRole !== "staff";
+      document.getElementById("session-signout").hidden = !signedIn;
+      document.getElementById("session-signout").textContent = authRole === "guest" ? "Exit Resident Portal" : "Sign out";
+      document.getElementById("portal-footer").hidden = !signedIn;
+      document.getElementById("portal-mode-toggle").setAttribute("aria-pressed", String(residentView));
+      document.getElementById("portal-mode-toggle").textContent = residentView
+        ? "Exit Resident Preview"
+        : "View Resident Portal";
+      document.getElementById("skip-link").href = !signedIn
+        ? "#auth-portal"
+        : residentView ? "#resident-heading" : "#main-content";
+      document.getElementById("portal-title").textContent = !signedIn
+        ? "Barnet Council Portal"
+        : residentView
+        ? "Barnet Council Resident Services"
+        : "Governance, Audit & Savings Delivery Portal";
+      document.getElementById("portal-subtitle").textContent = !signedIn
+        ? "Resident access • Council staff access • WCAG 2.2 AA"
+        : residentView
+          ? "Resident view • Sample data only"
+          : "Officer dashboard preview • Demo access only, not authenticated";
+      document.title = !signedIn
+        ? "Barnet Council Portal — Sign in"
+        : residentView
+          ? "Barnet Council Resident Services"
+          : "Barnet Governance, Audit & Savings Delivery Portal";
+      document.getElementById("footer-identity").textContent = residentView
+        ? "Barnet Council • Resident information"
+        : "London Borough Assurance & Scrutiny System";
+      document.getElementById("footer-context").textContent = residentView
+        ? "Demonstration prototype • No requests are sent to the council"
+        : "Reporting period: Q3 2026/27 • Last updated 26 December 2026";
+      if (updateAddress && signedIn && history.replaceState) {
+        const activePage = navTabs.find(tab => tab.getAttribute("aria-current") === "page");
+        history.replaceState(null, "", residentView ? "#resident" : "#" + (activePage?.dataset.page || "overview"));
+      }
+      if (signedIn) {
+        document.getElementById(residentView ? "resident-announcer" : "page-announcer").textContent = residentView
+          ? "Resident services preview loaded. Demonstration forms do not send requests."
+          : "Officer dashboard preview loaded. This is not an authenticated session.";
+      }
+    }
+
+    document.getElementById("portal-mode-toggle").addEventListener("click", () => {
+      if (authRole === "staff") setPortalPerspective(!document.body.classList.contains("citizen-mode"));
+    });
+
+    const authForm = document.getElementById("auth-form");
+    const authStatus = document.getElementById("auth-status");
+    const authPassword = document.getElementById("auth-password");
+    const authConfirm = document.getElementById("auth-confirm");
+
+    function updateAuthForm() {
+      const isSignup = authFormMode === "signup";
+      const isStaff = selectedAuthRole === "staff";
+      authConfirm.setCustomValidity("");
+      document.querySelectorAll("[data-auth-role]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.authRole === selectedAuthRole));
+      });
+      document.getElementById("auth-role-summary").textContent = isStaff
+        ? "Council staff preview for audit, assurance and GARMS workflows. Staff access requires verified council identity in production."
+        : "Resident access to public information, service guidance and sample request tracking.";
+      document.getElementById("auth-email-label").textContent = isStaff ? "Council work email" : "Email address";
+      document.getElementById("auth-form-heading").textContent = isSignup
+        ? (isStaff ? "Request a staff demo account" : "Create a resident demo account")
+        : (isStaff ? "Sign in to the Officer Dashboard" : "Sign in to the Resident Portal");
+      document.getElementById("auth-name-field").hidden = !isSignup;
+      document.getElementById("auth-invite-field").hidden = !(isSignup && isStaff);
+      document.getElementById("auth-confirm-field").hidden = !isSignup;
+      document.getElementById("auth-terms-field").hidden = !isSignup;
+      document.getElementById("auth-name").required = isSignup;
+      document.getElementById("auth-invite").required = isSignup && isStaff;
+      authConfirm.required = isSignup;
+      document.getElementById("auth-demo-acknowledge").required = isSignup;
+      authPassword.minLength = isSignup ? 12 : 0;
+      authConfirm.minLength = isSignup ? 12 : 0;
+      authPassword.autocomplete = isSignup ? "new-password" : "current-password";
+      document.getElementById("auth-reset-password").hidden = isSignup;
+      document.getElementById("auth-signin-tab").setAttribute("aria-pressed", String(!isSignup));
+      document.getElementById("auth-signup-tab").setAttribute("aria-pressed", String(isSignup));
+      document.getElementById("auth-submit").textContent = isSignup
+        ? (isStaff ? "Request Staff Demo Access" : "Create Resident Demo Account")
+        : (isStaff ? "Continue to Officer Dashboard Preview" : "Continue to Resident Demo");
+      authStatus.textContent = "";
+    }
+
+    document.querySelectorAll("[data-auth-role]").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedAuthRole = button.dataset.authRole;
+        authForm.reset();
+        updateAuthForm();
+      });
+    });
+
+    document.getElementById("auth-signin-tab").addEventListener("click", () => {
+      authFormMode = "signin";
+      authForm.reset();
+      updateAuthForm();
+    });
+    document.getElementById("auth-signup-tab").addEventListener("click", () => {
+      authFormMode = "signup";
+      authForm.reset();
+      updateAuthForm();
+    });
+
+    document.getElementById("auth-reset-password").addEventListener("click", () => {
+      authStatus.textContent = "Password recovery is not connected in this prototype. Use your organisation’s official account recovery service.";
+    });
+
+    authForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const isSignup = authFormMode === "signup";
+      if (isSignup && authPassword.value !== authConfirm.value) {
+        authConfirm.setCustomValidity("The passwords do not match.");
+        authConfirm.reportValidity();
+        authConfirm.addEventListener("input", () => authConfirm.setCustomValidity(""), { once: true });
+        return;
+      }
+
+      authRole = selectedAuthRole;
+      const residentAccess = authRole === "resident";
+      authForm.reset();
+      setPortalPerspective(residentAccess, false);
+      const message = isSignup
+        ? "This prototype does not create an account or retain credentials."
+        : "This prototype does not verify your identity or retain credentials.";
+      document.getElementById(residentAccess ? "resident-announcer" : "page-announcer").textContent += " " + message;
+    });
+
+    document.getElementById("continue-as-guest").addEventListener("click", () => {
+      authRole = "guest";
+      setPortalPerspective(true, false);
+      document.getElementById("resident-announcer").textContent = "Public resident information opened without an account.";
+    });
+
+    document.getElementById("session-signout").addEventListener("click", () => {
+      authRole = null;
+      internalOfficerMode = false;
+      residentReports.length = 0;
+      residentSequence = 1;
+      residentReportForm.reset();
+      residentTrackResult.hidden = true;
+      document.getElementById("resident-track-reference").value = "";
+      document.getElementById("resident-service-search").value = "";
+      residentServiceCards.forEach(card => { card.hidden = false; });
+      document.getElementById("resident-service-empty").hidden = true;
+      renderResidentReports();
+      authFormMode = "signin";
+      authForm.reset();
+      updateAuthForm();
+      const roleToggle = document.getElementById("role-mode-toggle");
+      roleToggle.setAttribute("aria-pressed", "false");
+      roleToggle.textContent = "Switch to Internal Officer / GARMS Mode";
+      document.getElementById("role-mode-badge").textContent = "Public Scrutiny Mode";
+      document.getElementById("role-mode-badge").className = "badge badge-blue";
+      document.getElementById("role-mode-description").textContent = "Officer names and personal data are masked in this view.";
+      renderAuditActions();
+      setPortalPerspective(false, false);
+      authStatus.textContent = "Signed out of this demonstration session. No account or password was saved.";
+    });
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function visibleOfficer(item) {
+      return internalOfficerMode ? item.officer : "Withheld in Public Scrutiny Mode";
+    }
+
+    function formatDate(dateString) {
+      return new Intl.DateTimeFormat("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(new Date(dateString + "T00:00:00Z"));
+    }
+
+    const gbpFormatter = new Intl.NumberFormat("en-GB", {
+      style: "currency",
+      currency: "GBP",
+      maximumFractionDigits: 0
+    });
+
+    function formatCurrency(amount) {
+      return gbpFormatter.format(Number(amount) || 0);
+    }
+
+    function formatMillions(amount) {
+      return "£" + Number(amount).toLocaleString("en-GB", {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+      }) + "m";
+    }
+
+    function overdueDays(item) {
+      if (item.status !== "Overdue") return 0;
+      const dueDate = Date.parse(item.date + "T00:00:00Z");
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      return Number.isFinite(dueDate) ? Math.max(0, Math.floor((today - dueDate) / 86400000)) : 0;
+    }
+
+    function openScrutinyDigest(item) {
+      const details = auditDigestDetails[item.id] || {
+        rootCause: item.rootCause || "Root cause to be confirmed by the action owner.",
+        financialExposure: Number(item.financialExposure) || 0,
+        requiredDecision: item.requiredDecision || "Committee decision to be confirmed."
+      };
+      const days = overdueDays(item);
+      const overdueLabel = item.status !== "Overdue"
+        ? "0 days — not classified as overdue"
+        : days > 0 ? `${days} days past target` : "Overdue status — target date is today or upcoming";
+      document.getElementById("scrutiny-digest-title").textContent = `1-Page Councillor Scrutiny Digest — ${item.id}`;
+      document.getElementById("scrutiny-digest-content").innerHTML = `
+        <article>
+          <p><strong>${escapeHtml(item.action)}</strong><br>${escapeHtml(item.department)} · ${escapeHtml(item.scrutiny)}</p>
+          <dl class="detail-list">
+            <dt>Root cause</dt><dd>${escapeHtml(details.rootCause)}</dd>
+            <dt>Financial exposure</dt><dd>${formatCurrency(details.financialExposure)} <span class="section-note">(illustrative estimate)</span></dd>
+            <dt>Overdue days</dt><dd>${overdueLabel}</dd>
+            <dt>Target date / status</dt><dd>${formatDate(item.date)} · ${escapeHtml(item.status)}</dd>
+          </dl>
+          <div class="digest-decision">
+            <strong>Required Committee Decision</strong>
+            <p>${escapeHtml(details.requiredDecision)}</p>
+          </div>
+          <p class="section-note">One-page briefing generated from this prototype’s sample register. Validate root cause, exposure and committee wording with the accountable service before publication.</p>
+        </article>
+      `;
+      document.getElementById("scrutiny-digest-dialog").showModal();
+    }
+
+    function statusBadge(status) {
+      if (status === "Overdue") return '<span class="badge badge-red">✗ Overdue</span>';
+      if (status === "At Risk") return '<span class="badge badge-amber">⚠ At Risk</span>';
+      return '<span class="badge badge-green">✓ On Track</span>';
+    }
+
+    function switchPage(pageName, moveFocus = false) {
+      navTabs.forEach(tab => {
+        const active = tab.dataset.page === pageName;
+        tab.setAttribute("aria-current", active ? "page" : "false");
+      });
+      pageViews.forEach(page => {
+        page.classList.toggle("active", page.id === "page-" + pageName);
+      });
+      const activePage = document.getElementById("page-" + pageName);
+      const heading = activePage?.querySelector("h2");
+      if (heading) pageAnnouncer.textContent = heading.textContent + " page loaded";
+      if (moveFocus && heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus();
+      }
+      if (history.replaceState) history.replaceState(null, "", "#" + pageName);
+    }
+
+    navTabs.forEach(tab => {
+      tab.addEventListener("click", () => switchPage(tab.dataset.page));
+    });
+
+    document.querySelectorAll("[data-jump]").forEach(button => {
+      button.addEventListener("click", () => switchPage(button.dataset.jump, true));
+    });
+
+    document.querySelectorAll("[data-close-dialog]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById(button.dataset.closeDialog).close();
+      });
+    });
+
+    document.querySelectorAll("dialog").forEach(dialog => {
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+
+    const tbody = document.getElementById("audit-tbody");
+    const searchInput = document.getElementById("search-input");
+    const deptFilter = document.getElementById("dept-filter");
+    const statusFilter = document.getElementById("status-filter");
+    const resultCount = document.getElementById("result-count");
+
+    function renderAuditActions() {
+      const search = searchInput.value.trim().toLowerCase();
+      const department = deptFilter.value;
+      const status = statusFilter.value;
+      const filtered = auditActions.filter(item => {
+        const searchFields = internalOfficerMode
+          ? [item.id, item.action, item.officer, item.department]
+          : [item.id, item.action, item.department];
+        const matchesSearch = !search || searchFields
+          .join(" ").toLowerCase().includes(search);
+        const matchesDepartment = department === "ALL" || item.department === department;
+        const matchesStatus = status === "ALL" || item.status === status;
+        return matchesSearch && matchesDepartment && matchesStatus;
+      });
+
+      tbody.innerHTML = filtered.length ? filtered.map(item => `
+        <tr>
+          <td><strong>${escapeHtml(item.id)}</strong></td>
+          <td>${escapeHtml(item.action)}</td>
+          <td>${escapeHtml(item.department)}</td>
+          <td>${escapeHtml(visibleOfficer(item))}</td>
+          <td><time datetime="${item.date}">${formatDate(item.date)}</time></td>
+          <td>${statusBadge(item.status)}</td>
+          <td><div class="inline-actions">
+            <button type="button" class="btn btn-secondary" data-action-id="${escapeHtml(item.id)}" aria-label="Inspect ${escapeHtml(item.id)}: ${escapeHtml(item.action)}">Inspect</button>
+            <button type="button" class="btn btn-secondary" data-digest-id="${escapeHtml(item.id)}" aria-label="Open 1-page Councillor Scrutiny Digest for ${escapeHtml(item.id)}">1-page digest</button>
+          </div></td>
+        </tr>
+      `).join("") : `
+        <tr>
+          <td colspan="7" style="text-align:center;padding:2rem">No audit actions match the selected filters.</td>
+        </tr>
+      `;
+
+      resultCount.textContent = `Showing ${filtered.length} of ${auditActions.length} actions`;
+      document.getElementById("overview-total-count").textContent = `Out of ${auditActions.length} tracked items`;
+      const overdue = auditActions.filter(item => item.status === "Overdue").length;
+      document.getElementById("overview-overdue-count").textContent = `${overdue} Overdue`;
+    }
+
+    [searchInput, deptFilter, statusFilter].forEach(control => {
+      control.addEventListener(control.tagName === "INPUT" ? "input" : "change", renderAuditActions);
+    });
+
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      searchInput.value = "";
+      deptFilter.value = "ALL";
+      statusFilter.value = "ALL";
+      renderAuditActions();
+      searchInput.focus();
+    });
+
+    tbody.addEventListener("click", event => {
+      const digestButton = event.target.closest("[data-digest-id]");
+      if (digestButton) {
+        const digestItem = auditActions.find(action => action.id === digestButton.dataset.digestId);
+        if (digestItem) openScrutinyDigest(digestItem);
+        return;
+      }
+      const button = event.target.closest("[data-action-id]");
+      if (!button) return;
+      const item = auditActions.find(action => action.id === button.dataset.actionId);
+      if (!item) return;
+      document.getElementById("detail-dialog-title").textContent = item.id + " — " + item.action;
+      document.getElementById("action-detail-list").innerHTML = `
+        <dt>Directorate</dt><dd>${escapeHtml(item.department)}</dd>
+        <dt>Lead officer</dt><dd>${escapeHtml(visibleOfficer(item))}</dd>
+        <dt>Target date</dt><dd>${formatDate(item.date)}</dd>
+        <dt>Status</dt><dd>${statusBadge(item.status)}</dd>
+        <dt>Scrutiny forum</dt><dd>${escapeHtml(item.scrutiny)}</dd>
+        <dt>Root cause</dt><dd>${escapeHtml((auditDigestDetails[item.id] || {}).rootCause || item.rootCause || "To be confirmed")}</dd>
+        <dt>Financial exposure</dt><dd>${formatCurrency((auditDigestDetails[item.id] || {}).financialExposure || item.financialExposure || 0)} (illustrative)</dd>
+      `;
+      document.getElementById("action-detail-dialog").showModal();
+    });
+
+    document.getElementById("print-scrutiny-digest").addEventListener("click", () => window.print());
+
+    const roleModeToggle = document.getElementById("role-mode-toggle");
+    roleModeToggle.addEventListener("click", () => {
+      internalOfficerMode = !internalOfficerMode;
+      roleModeToggle.setAttribute("aria-pressed", String(internalOfficerMode));
+      roleModeToggle.textContent = internalOfficerMode
+        ? "Switch to Public Scrutiny Mode"
+        : "Switch to Internal Officer / GARMS Mode";
+      document.getElementById("role-mode-badge").textContent = internalOfficerMode
+        ? "Internal Officer / GARMS Mode"
+        : "Public Scrutiny Mode";
+      document.getElementById("role-mode-badge").className = internalOfficerMode
+        ? "badge badge-green"
+        : "badge badge-blue";
+      document.getElementById("role-mode-description").textContent = internalOfficerMode
+        ? "Officer names and full audit drill-down are visible in this demonstration view."
+        : "Officer names and personal data are masked in this view.";
+      const detailDialog = document.getElementById("action-detail-dialog");
+      if (detailDialog.open) detailDialog.close();
+      searchInput.value = "";
+      renderAuditActions();
+      pageAnnouncer.textContent = internalOfficerMode
+        ? "Internal Officer and GARMS view enabled. Officer names are visible."
+        : "Public Scrutiny view enabled. Officer names are withheld.";
+    });
+
+    const newActionDialog = document.getElementById("new-action-dialog");
+    document.getElementById("open-new-action-modal").addEventListener("click", () => {
+      newActionDialog.showModal();
+      document.getElementById("new-action-name").focus();
+    });
+
+    document.getElementById("new-action-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const nextNumber = auditActions.reduce((maximum, item) => {
+        const number = Number(item.id.replace("AUD-", ""));
+        return Number.isFinite(number) ? Math.max(maximum, number) : maximum;
+      }, 100) + 1;
+      auditActions.unshift({
+        id: "AUD-" + nextNumber,
+        action: String(formData.get("action")).trim(),
+        department: String(formData.get("department")),
+        officer: String(formData.get("officer")).trim(),
+        date: String(formData.get("date")),
+        status: String(formData.get("status")),
+        scrutiny: "Pending committee allocation",
+        rootCause: String(formData.get("rootCause")).trim(),
+        financialExposure: Number(formData.get("financialExposure")),
+        requiredDecision: String(formData.get("requiredDecision")).trim()
+      });
+      event.currentTarget.reset();
+      newActionDialog.close();
+      renderAuditActions();
+      pageAnnouncer.textContent = "Audit action AUD-" + nextNumber + " added.";
+    });
+
+    const savingsToggle = document.getElementById("toggle-savings-view");
+    savingsToggle.addEventListener("click", () => {
+      const visual = document.getElementById("savings-visual-panel");
+      const table = document.getElementById("savings-table-panel");
+      const showTable = table.hidden;
+      visual.hidden = showTable;
+      table.hidden = !showTable;
+      savingsToggle.setAttribute("aria-expanded", String(showTable));
+      savingsToggle.textContent = showTable ? "Switch to Visual View" : "Switch to Accessible Table View";
+    });
+
+    const stressInputs = {
+      balance: document.getElementById("efs-balance"),
+      rate: document.getElementById("efs-rate"),
+      reserve: document.getElementById("hra-reserve"),
+      deficit: document.getElementById("hra-deficit")
+    };
+
+    function signedMillions(value) {
+      return value < 0 ? `(${formatMillions(Math.abs(value))})` : formatMillions(value);
+    }
+
+    function renderStressTest() {
+      const balance = Number(stressInputs.balance.value);
+      const rate = Number(stressInputs.rate.value) / 100;
+      const startingReserve = Number(stressInputs.reserve.value);
+      const annualDeficit = Number(stressInputs.deficit.value);
+      const annualInterestPounds = balance * rate * 1000000;
+
+      document.getElementById("efs-balance-output").textContent = formatMillions(balance);
+      document.getElementById("efs-rate-output").textContent = (rate * 100).toFixed(2) + "%";
+      document.getElementById("hra-reserve-output").textContent = formatMillions(startingReserve);
+      document.getElementById("hra-deficit-output").textContent = formatMillions(annualDeficit);
+
+      document.getElementById("efs-hra-results").innerHTML = [
+        { year: "2026/27", years: 1 },
+        { year: "2027/28", years: 2 }
+      ].map(period => {
+        const reserve = startingReserve - annualDeficit * period.years;
+        const reserveStatus = reserve < 0
+          ? '<span class="badge badge-red">Deficit</span>'
+          : '<span class="badge badge-green">Reserve</span>';
+        return `<tr>
+          <th scope="row">${period.year}</th>
+          <td>${formatCurrency(annualInterestPounds)}</td>
+          <td>${formatCurrency(annualInterestPounds * period.years)}</td>
+          <td>${signedMillions(reserve)} ${reserveStatus}</td>
+        </tr>`;
+      }).join("");
+
+      const projectedReserve = startingReserve - annualDeficit * 2;
+      document.getElementById("stress-summary").textContent =
+        `At these assumptions, annual EFS interest is ${formatCurrency(annualInterestPounds)} and the 2027/28 HRA year-end position is ${signedMillions(projectedReserve)}.`;
+    }
+
+    Object.values(stressInputs).forEach(input => input.addEventListener("input", renderStressTest));
+
+    const highwaysSearch = document.getElementById("highways-search");
+    const highwaysStatus = document.getElementById("highways-status-filter");
+    const highwaysTbody = document.getElementById("highways-tbody");
+    const highwaysResultCount = document.getElementById("highways-result-count");
+
+    function renderHighwayInspections() {
+      const search = highwaysSearch.value.trim().toLowerCase();
+      const status = highwaysStatus.value;
+      const filtered = highwayInspections.filter(record => {
+        const matchesSearch = !search || [record.ward, record.defect].join(" ").toLowerCase().includes(search);
+        const matchesStatus = status === "ALL" || record.status === status;
+        return matchesSearch && matchesStatus;
+      });
+      highwaysTbody.innerHTML = filtered.length ? filtered.map(record => `
+        <tr>
+          <td>${escapeHtml(record.ward)}</td>
+          <td>${escapeHtml(record.defect)}</td>
+          <td><time datetime="${record.reported}">${formatDate(record.reported)}</time></td>
+          <td><time datetime="${record.due}">${formatDate(record.due)}</time></td>
+          <td>${record.status === "Overdue"
+            ? '<span class="badge badge-red">✗ Overdue</span>'
+            : record.status === "Due soon"
+              ? '<span class="badge badge-amber">⚠ Due soon</span>'
+              : '<span class="badge badge-green">✓ Within SLA</span>'}</td>
+          <td>${record.repeats}</td>
+        </tr>
+      `).join("") : '<tr><td colspan="6" style="text-align:center;padding:2rem">No inspection records match the selected filters.</td></tr>';
+      highwaysResultCount.textContent = `Showing ${filtered.length} of ${highwayInspections.length} illustrative inspection records`;
+    }
+
+    [highwaysSearch, highwaysStatus].forEach(control => {
+      control.addEventListener(control.tagName === "INPUT" ? "input" : "change", renderHighwayInspections);
+    });
+    document.getElementById("reset-highways-filters").addEventListener("click", () => {
+      highwaysSearch.value = "";
+      highwaysStatus.value = "ALL";
+      renderHighwayInspections();
+      highwaysSearch.focus();
+    });
+
+    const subsidiarySearch = document.getElementById("subsidiary-search");
+    const subsidiaryStatusFilter = document.getElementById("subsidiary-status-filter");
+    const subsidiaryTbody = document.getElementById("subsidiary-tbody");
+
+    function renderSubsidiaryRecords() {
+      const query = subsidiarySearch.value.trim().toLowerCase();
+      const status = subsidiaryStatusFilter.value;
+      const filtered = subsidiaryRecords.filter(record => {
+        const matchesSearch = !query || [record.entity, record.group, record.focus].join(" ").toLowerCase().includes(query);
+        return matchesSearch && (status === "ALL" || record.auditStatus === status);
+      });
+      const signedOff = subsidiaryRecords.filter(record => record.auditStatus === "Signed off").length;
+      const totalFees = subsidiaryRecords.reduce((sum, record) => sum + record.feeMillions, 0);
+      document.getElementById("subsidiary-entity-count").textContent = String(subsidiaryRecords.length);
+      document.getElementById("subsidiary-signoff-count").textContent = `${signedOff} / ${subsidiaryRecords.length}`;
+      document.getElementById("subsidiary-fee-total").textContent = formatMillions(totalFees);
+      document.getElementById("subsidiary-result-count").textContent = `Showing ${filtered.length} of ${subsidiaryRecords.length} illustrative entities`;
+      subsidiaryTbody.innerHTML = filtered.length ? filtered.map(record => `
+        <tr>
+          <th scope="row">${escapeHtml(record.entity)}<br><span class="section-note">${escapeHtml(record.group)}</span></th>
+          <td>${record.auditStatus === "Signed off"
+            ? '<span class="badge badge-green">Signed off</span>'
+            : record.auditStatus === "Awaiting evidence"
+              ? '<span class="badge badge-red">Awaiting evidence</span>'
+              : '<span class="badge badge-amber">In progress</span>'}</td>
+          <td><time datetime="${record.reviewDue}">${formatDate(record.reviewDue)}</time></td>
+          <td>${formatMillions(record.feeMillions)}</td>
+          <td>${record.repairSla === null
+            ? "Not applicable"
+            : `${record.repairSla}% (target ${record.repairTarget}%)<br>${record.repairBacklog} sample backlog items`}</td>
+          <td>${escapeHtml(record.focus)}</td>
+        </tr>
+      `).join("") : '<tr><td colspan="6" style="text-align:center;padding:2rem">No entities match these filters.</td></tr>';
+    }
+
+    [subsidiarySearch, subsidiaryStatusFilter].forEach(control => {
+      control.addEventListener(control.tagName === "INPUT" ? "input" : "change", renderSubsidiaryRecords);
+    });
+
+    const contractSearch = document.getElementById("contract-search");
+    const contractCategoryFilter = document.getElementById("contract-category-filter");
+    const contractTbody = document.getElementById("contract-tbody");
+
+    function renderContractRisks() {
+      const query = contractSearch.value.trim().toLowerCase();
+      const category = contractCategoryFilter.value;
+      const filtered = contractRisks.filter(record => {
+        const searchMatch = !query || [record.service, record.supplier, record.status].join(" ").toLowerCase().includes(query);
+        const categoryMatch = category === "ALL" || record.categories.includes(category);
+        return searchMatch && categoryMatch;
+      });
+      const penalties = contractRisks.reduce((sum, record) => sum + record.penaltyExposure, 0);
+      document.getElementById("contract-record-count").textContent = String(contractRisks.length);
+      document.getElementById("contract-transition-count").textContent = String(contractRisks.filter(record => record.status === "Transition at risk").length);
+      document.getElementById("contract-penalty-total").textContent = formatCurrency(penalties);
+      document.getElementById("contract-result-count").textContent = `Showing ${filtered.length} of ${contractRisks.length} illustrative commercial records`;
+      contractTbody.innerHTML = filtered.length ? filtered.map(record => `
+        <tr>
+          <th scope="row">${escapeHtml(record.service)}<br><span class="section-note">${escapeHtml(record.supplier)}</span></th>
+          <td><div class="inline-actions">${record.categories.map(tag => `<span class="badge badge-blue">${escapeHtml(tag)}</span>`).join("")}</div></td>
+          <td>${formatMillions(record.annualValue)}</td>
+          <td><time datetime="${record.expiry}">${formatDate(record.expiry)}</time><br><span class="section-note">${escapeHtml(record.milestone)}</span></td>
+          <td>${escapeHtml(record.sla)}</td>
+          <td>${formatCurrency(record.penaltyExposure)}</td>
+          <td>${record.status === "Transition at risk" || record.status === "SLA recovery required"
+            ? `<span class="badge badge-red">${escapeHtml(record.status)}</span>`
+            : record.status === "Renewal planning"
+              ? `<span class="badge badge-amber">${escapeHtml(record.status)}</span>`
+              : `<span class="badge badge-green">${escapeHtml(record.status)}</span>`}</td>
+        </tr>
+      `).join("") : '<tr><td colspan="7" style="text-align:center;padding:2rem">No commercial records match these filters.</td></tr>';
+    }
+
+    [contractSearch, contractCategoryFilter].forEach(control => {
+      control.addEventListener(control.tagName === "INPUT" ? "input" : "change", renderContractRisks);
+    });
+
+    const digitalRiskFilter = document.getElementById("digital-risk-filter");
+    const digitalRiskTbody = document.getElementById("digital-risk-tbody");
+
+    function digitalRiskBand(score) {
+      if (score >= 70) return "High";
+      if (score >= 50) return "Elevated";
+      if (score >= 30) return "Moderate";
+      return "Lower";
+    }
+
+    function renderDigitalInclusion() {
+      const selectedBand = digitalRiskFilter.value;
+      const filtered = digitalInclusionRecords.filter(record => selectedBand === "ALL" || digitalRiskBand(record.score) === selectedBand);
+      document.getElementById("digital-risk-result-count").textContent = `Showing ${filtered.length} of ${digitalInclusionRecords.length} illustrative ward records`;
+      digitalRiskTbody.innerHTML = filtered.map(record => {
+        const band = digitalRiskBand(record.score);
+        const badge = band === "High"
+          ? "badge-red"
+          : band === "Elevated"
+            ? "badge-amber"
+            : band === "Moderate" ? "badge-blue" : "badge-green";
+        return `<tr>
+          <th scope="row">${escapeHtml(record.ward)}</th>
+          <td><span class="risk-index">${record.score}</span> / 100</td>
+          <td><span class="badge ${badge}">${band}</span></td>
+          <td>${escapeHtml(record.support)}</td>
+          <td>${escapeHtml(record.action)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    digitalRiskFilter.addEventListener("change", renderDigitalInclusion);
+
+    const residentServiceSearch = document.getElementById("resident-service-search");
+    const residentServiceCards = [...document.querySelectorAll("[data-service-card]")];
+    const residentReportDialog = document.getElementById("citizen-report-dialog");
+    const residentReportForm = document.getElementById("citizen-report-form");
+    const residentTrackResult = document.getElementById("resident-track-result");
+
+    residentServiceSearch.addEventListener("input", () => {
+      const query = residentServiceSearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+      residentServiceCards.forEach(card => {
+        const matches = !query || card.dataset.searchTerms.includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+      document.getElementById("resident-service-empty").hidden = visibleCount > 0;
+    });
+
+    document.querySelectorAll("[data-open-citizen-report]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById("citizen-report-category").value = button.dataset.category;
+        residentReportDialog.showModal();
+        document.getElementById("citizen-report-location").focus();
+      });
+    });
+
+    function renderResidentReports() {
+      document.getElementById("resident-report-count").textContent = residentReports.length
+        ? `${residentReports.length} sample request${residentReports.length === 1 ? "" : "s"} created in this browser session.`
+        : "No sample requests created in this session.";
+      document.getElementById("resident-report-list-wrap").hidden = residentReports.length === 0;
+      document.getElementById("resident-report-list").innerHTML = residentReports.map(report => `
+        <tr>
+          <td><strong>${escapeHtml(report.reference)}</strong></td>
+          <td>${escapeHtml(report.category)}</td>
+          <td>${escapeHtml(report.location)}</td>
+          <td><time datetime="${report.created}">${formatDate(report.created)}</time></td>
+          <td>Demo only — not sent</td>
+        </tr>
+      `).join("");
+    }
+
+    residentReportForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const locationInput = document.getElementById("citizen-report-location");
+      const detailsInput = document.getElementById("citizen-report-details");
+      const location = locationInput.value.trim();
+      const details = detailsInput.value.trim();
+      if (!location || !details) {
+        const invalidInput = !location ? locationInput : detailsInput;
+        invalidInput.setCustomValidity("Please enter a short description without personal information.");
+        invalidInput.reportValidity();
+        invalidInput.addEventListener("input", () => invalidInput.setCustomValidity(""), { once: true });
+        return;
+      }
+
+      const created = new Date().toISOString().slice(0, 10);
+      const reference = `DEMO-${created.slice(0, 4)}-${String(residentSequence).padStart(4, "0")}`;
+      residentSequence += 1;
+      residentReports.unshift({
+        reference,
+        category: document.getElementById("citizen-report-category").value,
+        location,
+        details,
+        created,
+        status: "Sample received — not sent to Barnet Council"
+      });
+
+      residentReportForm.reset();
+      residentReportDialog.close();
+      renderResidentReports();
+      document.getElementById("resident-track-reference").value = reference;
+      residentTrackResult.hidden = false;
+      residentTrackResult.innerHTML = `<strong>Demo reference: ${escapeHtml(reference)}</strong><br>This is a temporary sample only. Your request was not sent to Barnet Council.`;
+      document.getElementById("resident-announcer").textContent = `Sample reference ${reference} created. It was not sent to the council.`;
+    });
+
+    document.getElementById("resident-track-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const reference = document.getElementById("resident-track-reference").value.trim().toUpperCase();
+      const report = residentReports.find(item => item.reference === reference);
+      residentTrackResult.hidden = false;
+      if (!report) {
+        residentTrackResult.className = "public-callout";
+        residentTrackResult.textContent = "No matching sample reference was found in this browser session. This demo cannot check real council requests. Use Barnet Council’s official website for a live service.";
+        return;
+      }
+      residentTrackResult.className = "report-confirmation";
+      residentTrackResult.innerHTML = `
+        <strong>${escapeHtml(report.reference)} — ${escapeHtml(report.status)}</strong><br>
+        Service: ${escapeHtml(report.category)}<br>
+        Area: ${escapeHtml(report.location)}<br>
+        Created: ${formatDate(report.created)}<br>
+        This sample is stored only in this page session; the council has not received it.
+      `;
+      document.getElementById("resident-announcer").textContent = `${report.reference}: demo only, not sent to the council.`;
+    });
+
+    const a11yToggle = document.getElementById("toggle-a11y");
+    function setA11y(enabled) {
+      document.body.classList.toggle("a11y-enhanced", enabled);
+      a11yToggle.setAttribute("aria-pressed", String(enabled));
+      localStorage.setItem("barnet-a11y-enhanced", String(enabled));
+    }
+    a11yToggle.addEventListener("click", () => {
+      setA11y(!document.body.classList.contains("a11y-enhanced"));
+    });
+    setA11y(localStorage.getItem("barnet-a11y-enhanced") === "true");
+
+    document.getElementById("export-csv").addEventListener("click", () => {
+      const headings = ["Reference", "Corrective Action", "Directorate", "Lead Officer", "Target Date", "Status", "Scrutiny"];
+      const escapeCsv = value => '"' + String(value).replaceAll('"', '""') + '"';
+      const rows = auditActions.map(item => [
+        item.id, item.action, item.department, visibleOfficer(item), item.date, item.status, item.scrutiny
+      ].map(escapeCsv).join(","));
+      const csv = [headings.map(escapeCsv).join(","), ...rows].join("\r\n");
+      const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = internalOfficerMode
+        ? "barnet-audit-actions-internal-q3-2026-27.csv"
+        : "barnet-audit-actions-public-q3-2026-27.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    updateAuthForm();
+    setPortalPerspective(false, false);
+    renderAuditActions();
+    renderHighwayInspections();
+    renderStressTest();
+    renderSubsidiaryRecords();
+    renderContractRisks();
+    renderDigitalInclusion();
+  </script>
+
+
+</body></html>
